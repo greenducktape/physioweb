@@ -1,0 +1,7 @@
+# robots.txt – Joanna Lizardo, Trageberatung Stuttgart
+User-agent: *
+Allow: /
+Disallow: /impressum.html
+Disallow: /datenschutz.html
+
+Sitemap: https://www.joanna-lizardo.de/sitemap.xml
