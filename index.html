@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trageberatung Stuttgart Sillenbuch | Joanna Lizardo</title>
-<meta name="description" content="Individuelle Trageberatung in Stuttgart Sillenbuch: Tragehilfen und Tücher testen, ergonomisch einstellen, sicher anlegen – von Physiotherapeutin Joanna Lizardo.">
+<meta name="description" content="Trageberatung mit physiotherapeutischer Grundlage in Stuttgart-Sillenbuch: Sitz und Einstellung prüfen, Tragehilfen testen, Anlegen üben. Termin direkt online wählen.">
 <link rel="canonical" href="https://www.joanna-lizardo.de/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Joanna Lizardo">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Joanna Lizardo – Trageberatung Stuttgart">
 <meta property="og:title" content="Trageberatung in Stuttgart Sillenbuch | Joanna Lizardo">
-<meta property="og:description" content="Individuelle Trageberatung mit physiotherapeutischem Blick: Tragehilfen testen, ergonomisch einstellen, sicher tragen. Termine in Stuttgart Sillenbuch.">
+<meta property="og:description" content="Einzelberatung mit physiotherapeutischer Grundlage. Sechs Prüfpunkte, herstellerunabhängig, Termin direkt online wählbar.">
 <meta property="og:url" content="https://www.joanna-lizardo.de/">
 <meta property="og:image" content="https://www.joanna-lizardo.de/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -23,14 +23,15 @@
 <meta property="og:image:alt" content="Trageberatung in Stuttgart Sillenbuch – Joanna Lizardo, Physiotherapeutin B.Sc.">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#3b5341">
+<meta name="theme-color" content="#1c2820">
 
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/main.js" defer></script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,40 +67,29 @@
       ],
       "founder": { "@id": "https://www.joanna-lizardo.de/ueber-mich.html#person" },
       "employee": { "@id": "https://www.joanna-lizardo.de/ueber-mich.html#person" },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Termin anfragen",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.joanna-lizardo.de/termin.html",
+          "inLanguage": "de-DE",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        },
+        "result": { "@type": "Reservation", "name": "Trageberatung" }
+      },
       "makesOffer": [
-        {
-          "@type": "Offer",
-          "name": "Trage-Check",
-          "description": "Sitz und Einstellung der vorhandenen Trage überprüfen und anpassen.",
-          "price": "30",
-          "priceCurrency": "EUR"
-        },
-        {
-          "@type": "Offer",
-          "name": "Basisberatung",
-          "description": "Individuelle Erstberatung inklusive Testen verschiedener Tragehilfen und Tücher.",
-          "price": "70",
-          "priceCurrency": "EUR",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "70",
-            "priceCurrency": "EUR",
-            "unitCode": "HUR"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "Folgeberatung",
-          "description": "Nachjustieren, neue Trageoptionen und gezielte Unterstützung für bestehende Kundinnen und Kunden.",
-          "price": "30",
-          "priceCurrency": "EUR",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "30",
-            "priceCurrency": "EUR",
-            "unitCode": "HUR"
-          }
-        }
+        { "@type": "Offer", "name": "Trage-Check", "price": "30", "priceCurrency": "EUR",
+          "description": "Sitz und Einstellung der vorhandenen Trage prüfen und anpassen." },
+        { "@type": "Offer", "name": "Basisberatung", "price": "70", "priceCurrency": "EUR",
+          "description": "Erstberatung inklusive Testen verschiedener Tragehilfen und Tücher.",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "70", "priceCurrency": "EUR", "unitCode": "HUR" } },
+        { "@type": "Offer", "name": "Folgeberatung", "price": "30", "priceCurrency": "EUR",
+          "description": "Nachjustieren und neue Trageoptionen für bestehende Kundinnen und Kunden.",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "30", "priceCurrency": "EUR", "unitCode": "HUR" } }
       ]
     }
   ]
@@ -112,13 +102,8 @@
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="index.html" aria-label="Joanna Lizardo – zur Startseite">
-      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <path d="M14.5 13c-5.5 20 1.5 38 17.5 38s23-18 17.5-38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="32" cy="29" r="8.5" fill="#c88670"/>
-      </svg>
-      <span class="brand__name">Joanna Lizardo
-        <span class="brand__role">Trageberatung · Physiotherapie</span>
-      </span>
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 12c-5 20 2 39 18 39s23-19 18-39" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="28" r="8" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+      <span class="brand__name">Joanna Lizardo<span class="brand__role">Trageberatung · Physiotherapie</span></span>
     </a>
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
@@ -128,338 +113,420 @@
 
     <nav class="nav" id="hauptnavigation" aria-label="Hauptnavigation">
       <ul class="nav__list">
-        <li><a class="nav__link" href="index.html" aria-current="page">Start</a></li>
         <li><a class="nav__link" href="trageberatung.html">Trageberatung</a></li>
-        <li><a class="nav__link" href="preise.html">Angebote &amp; Preise</a></li>
+        <li><a class="nav__link" href="preise.html">Preise</a></li>
         <li><a class="nav__link" href="ueber-mich.html">Über mich</a></li>
         <li><a class="nav__link" href="faq.html">Fragen</a></li>
         <li><a class="nav__link" href="kontakt.html">Kontakt</a></li>
       </ul>
-      <a class="btn btn--sm" href="kontakt.html">Termin anfragen</a>
+      <a class="btn btn--sm" href="termin.html">Termin buchen</a>
     </nav>
   </div>
 </header>
 
 <main id="inhalt">
 
-  <!-- Hero -->
   <section class="hero">
-    <svg class="hero__blob hero__blob--1" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-      <path fill="currentColor" d="M45.8 -58.6C58.3 -47.4 66.2 -31.6 69.9 -14.7C73.6 2.2 73.1 20.2 65 34.2C56.9 48.2 41.2 58.2 24.6 63.8C8 69.4 -9.6 70.6 -25.9 65.6C-42.2 60.6 -57.2 49.4 -65.4 34.5C-73.6 19.6 -75 1 -70.4 -15.4C-65.8 -31.8 -55.2 -46 -41.6 -57C-28 -68 -14 -75.8 1.9 -78.1C17.8 -80.4 33.3 -69.8 45.8 -58.6Z" transform="translate(100 100)"/>
-    </svg>
-    <svg class="hero__blob hero__blob--2" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-      <path fill="currentColor" d="M39.4 -52.5C50.1 -42.6 56.4 -28.6 60.4 -13.7C64.4 1.2 66.1 17 60.4 29.5C54.7 42 41.6 51.2 27.4 57.3C13.2 63.4 -2.1 66.4 -17.9 63.5C-33.7 60.6 -50 51.8 -59.4 38.4C-68.8 25 -71.3 7 -67.6 -8.9C-63.9 -24.8 -54 -38.6 -41.3 -48.4C-28.6 -58.2 -13.2 -64 1.6 -66C16.4 -68 28.7 -62.4 39.4 -52.5Z" transform="translate(100 100)"/>
-    </svg>
-
-    <div class="wrap hero__inner split split--wide-first">
-      <div class="hero__text">
-        <p class="eyebrow">Trageberatung in Stuttgart Sillenbuch</p>
-        <h1>Tragen, das sich für euch beide richtig anfühlt</h1>
+    <div class="wrap hero__grid">
+      <div>
+        <p class="label"><span class="label__num">00</span><span>Stuttgart-Sillenbuch</span></p>
+        <h1>Trageberatung mit physiotherapeutischer Grundlage</h1>
         <p class="hero__lead">
-          Welche Trage passt zu deinem Kind – und zu deinem Rücken? In einer ruhigen
-          Einzelberatung finden wir gemeinsam heraus, was für euren Alltag funktioniert.
-          Mit dem geschulten Blick einer Physiotherapeutin auf Haltung, Anatomie und
-          Entwicklung.
+          Einzelberatung in Stuttgart-Sillenbuch. Wir prüfen Sitz und Einstellung der
+          Trage, gehen die Position deines Kindes und deine eigene Haltung durch – und du
+          weißt am Ende, woran du erkennst, dass alles stimmt.
         </p>
         <div class="btn-row">
-          <a class="btn" href="kontakt.html">
-            Termin anfragen
-            <svg class="btn__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="preise.html">Angebote &amp; Preise ansehen</a>
+          <a class="btn" href="termin.html">Termin buchen <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost" href="preise.html">Leistungen &amp; Preise</a>
         </div>
-
-        <ul class="badges">
-          <li>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Physiotherapeutin B.&nbsp;Sc.</span>
-          </li>
-          <li>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Erfahrung in der Kinder-Physiotherapie</span>
-          </li>
-          <li>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Einzelberatung statt Gruppenkurs</span>
-          </li>
-          <li>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Tragen zum Testen vor Ort</span>
-          </li>
+        <ul class="hero__meta">
+          <li><strong>Sillenbuch</strong><span>Beratungsort</span></li>
+          <li><strong>60 Minuten</strong><span>Basisberatung</span></li>
+          <li><strong>ab 30 €</strong><span>Trage-Check</span></li>
+          <li><strong>Einzeltermin</strong><span>kein Gruppenkurs</span></li>
         </ul>
       </div>
 
-      <div class="hero__figure">
-        <!-- TODO Foto: warmes Portrait/Trage-Situation, 4:5, ca. 900×1125 px -->
-        <div class="figure figure--portrait">
-          <div class="photo-ph">
-            <svg width="54" height="54" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-              <path d="M14.5 13c-5.5 20 1.5 38 17.5 38s23-18 17.5-38"/>
-              <circle cx="32" cy="29" r="8.5"/>
-            </svg>
-            <span>Foto folgt</span>
-          </div>
-        </div>
-        <div class="hero__stamp">
-          <strong>Beratung bei mir in Sillenbuch</strong>
-          <span>oder auf Wunsch bei euch zu Hause im Raum Stuttgart</span>
-        </div>
-      </div>
+      <figure class="figure">
+        <svg class="dia" viewBox="30 100 620 420" role="img" aria-labelledby="dia-hero-t dia-hero-d">
+  <title id="dia-hero-t">Aufbau einer ergonomischen Tragehilfe</title>
+  <desc id="dia-hero-d">Technische Zeichnung einer Tragehilfe von vorn, beschriftet mit Kopfstütze, Schultergurten, Rückenteil, Stegverstellung und Hüftgurt.</desc>
+
+  <g class="dia-grid">
+    <line x1="52" y1="500" x2="612" y2="500"/>
+    <line class="dia-grid-soft" x1="240" y1="60" x2="240" y2="500"/>
+  </g>
+
+  <!-- Schultergurte -->
+  <g class="dia-strap">
+    <path d="M176 190 C 150 140, 112 132, 96 168 C 78 208, 86 300, 104 360 C 110 380, 118 396, 128 406"/>
+    <path d="M304 190 C 330 140, 368 132, 384 168 C 402 208, 394 300, 376 360 C 370 380, 362 396, 352 406"/>
+  </g>
+  <g class="dia-strap-line">
+    <path d="M176 190 C 150 140, 112 132, 96 168 C 78 208, 86 300, 104 360 C 110 380, 118 396, 128 406"/>
+    <path d="M304 190 C 330 140, 368 132, 384 168 C 402 208, 394 300, 376 360 C 370 380, 362 396, 352 406"/>
+  </g>
+
+  <!-- Kopfstuetze -->
+  <path class="dia-fabric-soft" d="M168 188 L312 188 L306 150 C 304 142, 296 138, 288 138 L192 138 C 184 138, 176 142, 174 150 Z"/>
+
+  <!-- Rueckenteil -->
+  <path class="dia-fabric" d="M152 186 L328 186 C 344 186, 352 196, 352 212 L360 392 C 362 404, 352 412, 340 412 L140 412 C 128 412, 118 404, 120 392 L128 212 C 128 196, 136 186, 152 186 Z"/>
+
+  <!-- Hueftgurt -->
+  <path class="dia-fabric-soft" d="M110 404 L370 404 C 376 404, 380 409, 380 415 L380 436 C 380 442, 376 447, 370 447 L110 447 C 104 447, 100 442, 100 436 L100 415 C 100 409, 104 404, 110 404 Z"/>
+  <g class="dia-mark">
+    <rect x="222" y="400" width="36" height="51" rx="4"/>
+    <line x1="240" y1="404" x2="240" y2="447"/>
+  </g>
+
+  <!-- Stegverstellung -->
+  <g class="dia-mark">
+    <line class="dia-dash-soft" x1="150" y1="378" x2="330" y2="378"/>
+    <path d="M155 374 L150 378 L155 382"/>
+    <path d="M325 374 L330 378 L325 382"/>
+  </g>
+
+  <!-- Beschriftung -->
+  <g class="dia-callout">
+    <line x1="312" y1="152" x2="440" y2="146"/>
+    <line x1="386" y1="186" x2="440" y2="212"/>
+    <line x1="356" y1="300" x2="440" y2="296"/>
+    <line x1="330" y1="378" x2="440" y2="374"/>
+    <line x1="380" y1="424" x2="440" y2="428"/>
+  </g>
+  <g>
+    <text class="dia-key" x="452" y="130">A</text>
+    <text class="dia-txt" x="452" y="151">Kopfstütze</text>
+    <text class="dia-key" x="452" y="196">B</text>
+    <text class="dia-txt" x="452" y="217">Schultergurte</text>
+    <text class="dia-key" x="452" y="280">C</text>
+    <text class="dia-txt" x="452" y="301">Rückenteil</text>
+    <text class="dia-key" x="452" y="358">D</text>
+    <text class="dia-txt" x="452" y="379">Stegverstellung</text>
+    <text class="dia-key" x="452" y="412">E</text>
+    <text class="dia-txt" x="452" y="433">Hüftgurt</text>
+  </g>
+</svg>
+        <figcaption>Aufbau einer ergonomischen Tragehilfe. Die Buchstaben bezeichnen die Bauteile, die wir gemeinsam einstellen.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- Angebote -->
-  <section class="section" aria-labelledby="angebote-titel">
+  <section class="section section--dark section--tight" aria-labelledby="fakten-titel">
     <div class="wrap">
-      <div class="section-head section-head--center reveal">
-        <p class="eyebrow">Angebote</p>
-        <h2 id="angebote-titel">Jede Familie ist anders – jede Beratung auch</h2>
-        <p>
-          Ob erste Orientierung, kurzer Check oder Nachjustieren, wenn dein Kind gewachsen
-          ist: Such dir aus, was gerade zu euch passt.
-        </p>
+      <h2 id="fakten-titel" class="visually-hidden">Qualifikation in Zahlen</h2>
+      <ul class="facts">
+        <li>
+          <span class="facts__value">B.&nbsp;Sc.</span>
+          <span class="facts__label">Physiotherapie, Hochschule Reutlingen – Abschluss als Jahrgangsbeste</span>
+        </li>
+        <li>
+          <span class="facts__value">2023 – 2025</span>
+          <span class="facts__label">Pädiatrie am Olgahospital Stuttgart: Neonatologie, Intensivstation, Neurologie</span>
+        </li>
+        <li>
+          <span class="facts__value">1 : 1</span>
+          <span class="facts__label">Einzelberatung – auf Wunsch mit Partner, Partnerin oder Großeltern</span>
+        </li>
+        <li>
+          <span class="facts__value">0 %</span>
+          <span class="facts__label">Provision. Ich verkaufe keine Tragen und berate herstellerunabhängig</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="leistungen-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label"><span class="label__num">01</span><span>Leistungen</span></p>
+        <h2 id="leistungen-titel">Drei Formate, klar abgegrenzt</h2>
+        <p>Welches passt, hängt davon ab, ob du schon eine Trage hast und wie viel Zeit ihr braucht.</p>
       </div>
 
       <div class="grid grid--3">
-        <article class="card reveal">
-          <span class="card__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-          </span>
+        <article class="card">
+          <p class="card__num">01 · 30 € pauschal · ca. 30 Min.</p>
           <h3>Trage-Check</h3>
           <p>
-            Du hast schon eine Trage und bist unsicher, ob alles richtig sitzt? Wir schauen
-            gemeinsam auf Sitz und Einstellung – kleine Anpassungen mit großer Wirkung.
+            Für alle, die bereits eine Trage besitzen. Ich prüfe Sitz und Einstellung und
+            korrigiere, was nicht passt. Meist sind es wenige Handgriffe: Steghöhe,
+            Rückenteil, Gurtführung.
           </p>
-          <a class="arrow-link" href="preise.html#trage-check">
-            30 € pauschal
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+          <a class="arrow-link" href="preise.html#trage-check">Details <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
 
-        <article class="card reveal">
-          <span class="card__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.7-9.3-9.4C1.3 8 3.4 4.5 6.9 4.1c2-.2 3.9.8 5.1 2.5 1.2-1.7 3-2.7 5.1-2.5 3.5.4 5.6 3.9 4.2 7.5C19.5 16.3 12 21 12 21z"/></svg>
-          </span>
+        <article class="card">
+          <p class="card__num">02 · 70 € / Std. · ca. 60 Min.</p>
           <h3>Basisberatung</h3>
           <p>
-            Der Einstieg, wenn du noch nicht weißt, welche Trage zu euch passt. Wir testen
-            verschiedene Tragehilfen und Tücher – in Ruhe, mit deinem Kind.
+            Der Einstieg ohne eigene Trage. Du testest Tücher und Tragehilfen
+            verschiedener Bauart, wir stellen sie ein und du übst das Anlegen so oft,
+            bis es sitzt.
           </p>
-          <a class="arrow-link" href="preise.html#basisberatung">
-            70 € / Stunde
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+          <a class="arrow-link" href="preise.html#basisberatung">Details <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
 
-        <article class="card reveal">
-          <span class="card__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
-          </span>
+        <article class="card">
+          <p class="card__num">03 · 30 € / Std. · nach Bedarf</p>
           <h3>Folgeberatung</h3>
           <p>
-            Wir kennen uns schon und es hat sich etwas verändert – Wachstumsschub, neues
-            Tragesystem, neue Fragen? Dann justieren wir gezielt nach.
+            Für bestehende Kundinnen und Kunden, wenn sich etwas ändert: Wachstumsschub,
+            Wechsel auf den Rücken, neues Tragesystem. Wir justieren gezielt nach.
           </p>
-          <a class="arrow-link" href="preise.html#folgeberatung">
-            30 € / Stunde
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+          <a class="arrow-link" href="preise.html#folgeberatung">Details <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
-
-      <p class="center mt-l reveal">
-        <a class="btn btn--ghost" href="preise.html">Alle Angebote &amp; Preise im Überblick</a>
-      </p>
     </div>
   </section>
 
-  <!-- Über mich Teaser -->
-  <section class="section section--sand" aria-labelledby="ueber-titel">
-    <div class="wrap split split--wide-last">
-      <div class="reveal">
-        <!-- TODO Foto: Portrait Joanna, 4:5 -->
-        <div class="figure figure--portrait">
-          <div class="photo-ph">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-            <span>Portrait folgt</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal">
-        <p class="eyebrow">Über mich</p>
-        <h2 id="ueber-titel">Physiotherapeutin – und genau deshalb Trageberaterin</h2>
-        <div class="stack">
-          <p class="lead">
-            Ich bin Joanna Lizardo, staatlich anerkannte Physiotherapeutin mit Bachelor of
-            Science und mehreren Jahren Erfahrung in Neurologie, Orthopädie und zuletzt in
-            der Pädiatrie am Olgahospital Stuttgart.
-          </p>
-          <p>
-            In der Klinik habe ich täglich gesehen, wie viel Haltung, Lagerung und
-            Bewegung für Babys bedeuten – und wie sehr Eltern entlastet sind, wenn sie sich
-            sicher fühlen. Genau das bringe ich in die Trageberatung mit: fundiertes Wissen
-            über die kindliche Entwicklung, einen geschulten Blick für eure Körperhaltung
-            und viel Ruhe.
-          </p>
-          <p>
-            Bei mir gibt es keine Verkaufsberatung und keine Standardlösung. Wir schauen,
-            was zu deinem Kind, deinem Körper und eurem Alltag passt.
-          </p>
-        </div>
-        <p class="mt-l">
-          <a class="arrow-link" href="ueber-mich.html">
-            Mehr über meinen Werdegang
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+  <section class="section section--sand" aria-labelledby="pruef-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label"><span class="label__num">02</span><span>Prüfpunkte</span></p>
+        <h2 id="pruef-titel">Was ich in jeder Beratung prüfe</h2>
+        <p>
+          Sechs Punkte, die über Sitz und Komfort entscheiden – bei deinem Kind und
+          bei dir. Ich erkläre jeden davon, damit du ihn selbst kontrollieren kannst.
         </p>
       </div>
+
+      <div class="split split--wide-first split--center">
+        <figure class="figure">
+          <svg class="dia" viewBox="0 0 900 470" role="img" aria-labelledby="dia-ergo-t dia-ergo-d">
+  <title id="dia-ergo-t">Schema der ergonomischen Trageposition</title>
+  <desc id="dia-ergo-d">Schematische Vorderansicht: Die Knie liegen höher als das Gesäß, der Steg reicht von Kniekehle zu Kniekehle, der Rücken wird in seiner Rundung gestützt und der Kopf bleibt frei.</desc>
+
+  <g class="dia-grid">
+    <line x1="60" y1="430" x2="840" y2="430"/>
+    <line class="dia-grid-soft" x1="300" y1="40" x2="300" y2="410"/>
+  </g>
+
+  <!-- Referenzlinien Knie / Gesaess -->
+  <line class="dia-dash" x1="140" y1="236" x2="470" y2="236"/>
+  <line class="dia-dash" x1="140" y1="296" x2="470" y2="296"/>
+  <g class="dia-mark">
+    <line x1="160" y1="236" x2="160" y2="296"/>
+    <path d="M155 241 L160 236 L165 241"/>
+    <path d="M155 291 L160 296 L165 291"/>
+  </g>
+
+  <!-- Tragetuch: Steg von Kniekehle zu Kniekehle -->
+  <path class="dia-fabric" d="M186 240 C 196 316, 240 342, 300 342 C 360 342, 404 316, 414 240 L 396 236 C 388 300, 352 324, 300 324 C 248 324, 212 300, 204 236 Z"/>
+
+  <!-- Kind, schematisch -->
+  <g class="dia-body">
+    <circle cx="300" cy="96" r="46"/>
+    <path d="M262 140 C 252 188, 254 242, 264 288"/>
+    <path d="M338 140 C 348 188, 346 242, 336 288"/>
+    <path d="M264 292 L336 292"/>
+    <path d="M268 288 L186 236 L200 352"/>
+    <path d="M332 288 L414 236 L400 352"/>
+  </g>
+  <g class="dia-joint">
+    <circle cx="186" cy="236" r="5.5"/>
+    <circle cx="414" cy="236" r="5.5"/>
+  </g>
+  <path class="dia-spine" d="M300 152 C 316 194, 314 244, 300 284"/>
+
+  <!-- Stegbreite -->
+  <g class="dia-mark">
+    <line x1="186" y1="396" x2="414" y2="396"/>
+    <path d="M191 392 L186 396 L191 400"/>
+    <path d="M409 392 L414 396 L409 400"/>
+    <line class="dia-tick" x1="186" y1="248" x2="186" y2="396"/>
+    <line class="dia-tick" x1="414" y1="248" x2="414" y2="396"/>
+  </g>
+
+  <!-- Beschriftungsspalte -->
+  <g class="dia-callout">
+    <line x1="348" y1="96"  x2="548" y2="96"/>
+    <line x1="314" y1="212" x2="548" y2="168"/>
+    <line x1="470" y1="236" x2="548" y2="238"/>
+    <line x1="470" y1="296" x2="548" y2="308"/>
+    <line x1="414" y1="396" x2="548" y2="388"/>
+  </g>
+  <g>
+    <text class="dia-key" x="560" y="80">03</text>
+    <text class="dia-txt" x="560" y="101">Kopf frei, Atemwege offen</text>
+    <text class="dia-key" x="560" y="152">04</text>
+    <text class="dia-txt" x="560" y="173">Rücken rund gestützt</text>
+    <text class="dia-key" x="560" y="222">01</text>
+    <text class="dia-txt" x="560" y="243">Knie höher als das Gesäß</text>
+    <text class="dia-key" x="560" y="292">02</text>
+    <text class="dia-txt" x="560" y="313">Gesäß als tiefster Punkt</text>
+    <text class="dia-key" x="560" y="372">05</text>
+    <text class="dia-txt" x="560" y="393">Steg von Kniekehle zu Kniekehle</text>
+  </g>
+</svg>
+          <figcaption>Schema der Trageposition. Die Zahlen entsprechen den Prüfpunkten 01 bis 05.</figcaption>
+        </figure>
+
+        <dl class="data">
+          <div>
+            <dt>01 Beinhaltung</dt>
+            <dd>Anhock-Spreiz-Haltung: Die Knie liegen höher als das Gesäß, die Beine sind leicht gespreizt.
+              <small>Gilt als hüftfreundlich, weil der Oberschenkelkopf gut in der Pfanne liegt.</small></dd>
+          </div>
+          <div>
+            <dt>02 Stegbreite</dt>
+            <dd>Der Steg reicht von Kniekehle zu Kniekehle – nicht weiter, nicht kürzer.
+              <small>Wächst mit: Wir stellen ihn auf die aktuelle Beinlänge ein.</small></dd>
+          </div>
+          <div>
+            <dt>03 Rückenstütze</dt>
+            <dd>Der Rücken wird in seiner natürlichen Rundung gestützt, ohne gestreckt zu werden.</dd>
+          </div>
+          <div>
+            <dt>04 Kopf und Atemwege</dt>
+            <dd>Kinn nicht auf der Brust, Gesicht frei, bei Neugeborenen zusätzlich Kopf- und Nackenstütze.</dd>
+          </div>
+          <div>
+            <dt>05 Lastverteilung</dt>
+            <dd>Das Gewicht liegt auf Schultern und Becken, nicht im unteren Rücken.
+              <small>Hier schaue ich mit physiotherapeutischem Blick auf deine Haltung.</small></dd>
+          </div>
+          <div>
+            <dt>06 Handhabung</dt>
+            <dd>Anlegen, Abnehmen, Nachjustieren – bis du es allein kannst, auch ohne Spiegel.</dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
 
-  <!-- Ablauf -->
   <section class="section" aria-labelledby="ablauf-titel">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Ablauf</p>
-        <h2 id="ablauf-titel">So läuft eine Beratung ab</h2>
-        <p>Ohne Zeitdruck, in einem ruhigen Rahmen – und mit allem, was ihr zum Ausprobieren braucht.</p>
+      <div class="section-head">
+        <p class="label"><span class="label__num">03</span><span>Ablauf</span></p>
+        <h2 id="ablauf-titel">Ablauf einer Beratung</h2>
       </div>
-
       <ol class="steps">
-        <li class="step reveal">
-          <h3>Anfrage</h3>
-          <p>Du schreibst mir kurz, wie alt dein Kind ist und was du dir wünschst. Wir finden einen Termin, der in euren Rhythmus passt.</p>
+        <li class="step">
+          <span class="step__num">01</span>
+          <h3>Termin wählen</h3>
+          <p>Datum und Uhrzeit direkt auf der Website auswählen. Du bekommst innerhalb von zwei Werktagen eine Bestätigung.</p>
         </li>
-        <li class="step reveal">
-          <h3>Kennenlernen</h3>
-          <p>Wir sprechen über euren Alltag: Wie lange, wie oft und wo möchtest du tragen? Gibt es Beschwerden oder Besonderheiten?</p>
+        <li class="step">
+          <span class="step__num">02</span>
+          <h3>Ausgangslage klären</h3>
+          <p>Wie oft, wie lange und wo willst du tragen? Gibt es Beschwerden, Diagnosen oder Vorerfahrungen?</p>
         </li>
-        <li class="step reveal">
-          <h3>Ausprobieren</h3>
-          <p>Du testest verschiedene Tragehilfen und Tücher – ich zeige dir Schritt für Schritt, worauf es beim Anlegen und Einstellen ankommt.</p>
+        <li class="step">
+          <span class="step__num">03</span>
+          <h3>Testen und einstellen</h3>
+          <p>Verschiedene Systeme ausprobieren, ergonomisch einstellen, Anlegen üben – mit deinem Kind, nicht mit einer Puppe.</p>
         </li>
-        <li class="step reveal">
-          <h3>Sicher weitertragen</h3>
-          <p>Du gehst mit einer Lösung nach Hause, die sich gut anfühlt. Tragehilfen kannst du gegen Kaution ausleihen und in Ruhe testen.</p>
+        <li class="step">
+          <span class="step__num">04</span>
+          <h3>Mitnehmen</h3>
+          <p>Zusammenfassung der Einstellungen. Tragehilfen kannst du gegen Kaution ausleihen und im Alltag testen.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- Für wen -->
-  <section class="section section--sage" aria-labelledby="fuerwen-titel">
-    <div class="wrap split">
-      <div class="reveal">
-        <p class="eyebrow">Für wen</p>
-        <h2 id="fuerwen-titel">Eine Trageberatung lohnt sich, wenn …</h2>
-        <p class="lead">
-          … du dir Sicherheit wünschst, statt dich durch Videos und Foren zu arbeiten.
+  <section class="section section--dark" aria-labelledby="qual-titel">
+    <div class="wrap split split--wide-first">
+      <div>
+        <p class="label"><span class="label__num">04</span><span>Qualifikation</span></p>
+        <h2 id="qual-titel">Fachlicher Hintergrund</h2>
+        <p class="mt-s">
+          Ich bin staatlich anerkannte Physiotherapeutin mit Bachelor of Science und habe
+          zuletzt in der Pädiatrie am Olgahospital Stuttgart gearbeitet – unter anderem in
+          der Neonatologie, auf der Intensivstation und in der Neurologie.
         </p>
-        <p class="mt-l">
-          <a class="btn btn--light" href="trageberatung.html">Was dich in der Beratung erwartet</a>
+        <p class="mt-s">
+          Was ich dort über Haltung, Lagerung und die motorische Entwicklung im ersten
+          Lebensjahr gelernt habe, ist die Grundlage jeder Beratung. Es ersetzt keine
+          Therapie – aber es hilft mir, genauer hinzusehen und begründet zu erklären.
         </p>
+        <p class="mt-l"><a class="arrow-link" href="ueber-mich.html">Vollständiger Werdegang <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
 
-      <div class="panel reveal">
-        <ul class="check-list">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <span>du noch schwanger bist und dich in Ruhe vorbereiten möchtest</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <span>dein Baby gerade da ist und die Trage noch fremd wirkt</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <span>dein Rücken oder deine Schultern beim Tragen mitreden</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <span>dein Kind gewachsen ist und die alte Einstellung nicht mehr passt</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> <span>du vor dem Kauf wissen möchtest, was wirklich zu euch passt</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Zitat -->
-  <section class="section section--tight">
-    <div class="wrap wrap--narrow center reveal">
-      <blockquote class="quote">
-        Eine gute Trage ist die, in der dein Kind entspannt sitzt – und du nach einer Stunde
-        immer noch aufrecht stehst.
-        <cite>Joanna Lizardo</cite>
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- FAQ Teaser -->
-  <section class="section section--sand" aria-labelledby="faq-titel">
-    <div class="wrap wrap--narrow">
-      <div class="section-head section-head--center reveal">
-        <p class="eyebrow">Häufige Fragen</p>
-        <h2 id="faq-titel">Das werde ich oft gefragt</h2>
-      </div>
-
-      <div class="faq reveal">
-        <details>
-          <summary>Ab wann kann ich mein Baby tragen?</summary>
-          <div class="faq__body">
-            <p>
-              Grundsätzlich ab Geburt – vorausgesetzt, die Trage passt zur Größe deines
-              Kindes und wird korrekt eingestellt. Für Neugeborene eignen sich elastische
-              Tücher und speziell anpassbare Tragehilfen besonders gut. Bei Frühgeborenen
-              oder besonderen Fragen stimme dich bitte zusätzlich mit eurer Kinderärztin
-              oder eurem Kinderarzt ab.
-            </p>
-          </div>
-        </details>
-        <details>
-          <summary>Muss ich schon eine Trage besitzen?</summary>
-          <div class="faq__body">
-            <p>
-              Nein. Bei der Basisberatung stelle ich verschiedene Modelle zum Testen bereit –
-              vom Tragetuch bis zur Komforttrage. So merkst du selbst, was sich für dich gut
-              anfühlt, bevor du dich entscheidest.
-            </p>
-          </div>
-        </details>
-        <details>
-          <summary>Kann ich eine Trage ausleihen?</summary>
-          <div class="faq__body">
-            <p>
-              Ja. Nach der Beratung kannst du Tragehilfen gegen Kaution ausleihen und im
-              Alltag ausprobieren. So findest du heraus, ob sie wirklich zu euch passt.
-            </p>
-          </div>
-        </details>
-        <details>
-          <summary>Wer darf zur Beratung mitkommen?</summary>
-          <div class="faq__body">
-            <p>
-              Alle, die tragen möchten: Partnerin oder Partner, Großeltern, Tagesmutter.
-              Es hilft, wenn alle das Anlegen einmal selbst geübt haben.
-            </p>
-          </div>
-        </details>
-      </div>
-
-      <p class="center mt-l reveal">
-        <a class="arrow-link" href="faq.html">
-          Alle Fragen &amp; Antworten
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="section">
-    <div class="wrap">
-      <div class="cta-band reveal">
-        <div class="cta-band__inner">
-          <div>
-            <h2>Lass uns eure Trage-Lösung finden</h2>
-            <p>
-              Schreib mir kurz, wie alt dein Kind ist und was du dir wünschst –
-              ich melde mich mit einem Terminvorschlag zurück.
-            </p>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn--light" href="kontakt.html">Termin anfragen</a>
-          </div>
+      <dl class="data">
+        <div>
+          <dt>Abschluss</dt>
+          <dd>B.Sc. Physiotherapie<small>Hochschule Reutlingen, 2022 – als Jahrgangsbeste</small></dd>
         </div>
+        <div>
+          <dt>Berufszulassung</dt>
+          <dd>Staatlich anerkannte Physiotherapeutin<small>PT-Akademie Tübingen, 2021</small></dd>
+        </div>
+        <div>
+          <dt>Schwerpunkt</dt>
+          <dd>Pädiatrie<small>Neonatologie, Intensivstation, Neurologie, Mukoviszidose</small></dd>
+        </div>
+        <div>
+          <dt>Fortbildung</dt>
+          <dd>Neurologische Differenzialdiagnostik bei Säuglingen<small>sowie Physiotherapie bei Mukoviszidose</small></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-titel">
+    <div class="wrap wrap--narrow">
+      <div class="section-head">
+        <p class="label"><span class="label__num">05</span><span>Fragen</span></p>
+        <h2 id="faq-titel">Häufige Fragen</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Ab wann kann ich mein Kind tragen?</summary>
+          <div class="faq__body">
+            <p>Ab Geburt, sofern die Trage zur Größe des Kindes passt und korrekt eingestellt ist.
+            Für Neugeborene eignen sich elastische Tücher und fein anpassbare Tragehilfen. Bei
+            Frühgeborenen oder bekannten Diagnosen bitte zusätzlich die Kinderarztpraxis einbeziehen.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Muss ich bereits eine Trage besitzen?</summary>
+          <div class="faq__body">
+            <p>Nein. Zur Basisberatung stelle ich Modelle unterschiedlicher Bauart zum Testen bereit.
+            Wenn du schon etwas hast, bring es mit – dann arbeiten wir damit.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Wird eine Trage verkauft oder empfohlen?</summary>
+          <div class="faq__body">
+            <p>Verkauft wird nichts. Ich arbeite herstellerunabhängig und ohne Provision. Nach der
+            Beratung kannst du Tragehilfen gegen Kaution ausleihen und im Alltag testen, bevor du dich
+            entscheidest.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Ist das eine medizinische Behandlung?</summary>
+          <div class="faq__body">
+            <p>Nein. Die Trageberatung ist ein Beratungsangebot und ersetzt keine ärztliche oder
+            therapeutische Abklärung. Wenn mir etwas auffällt, sage ich es und nenne die passende
+            Anlaufstelle.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Wer kann mitkommen?</summary>
+          <div class="faq__body">
+            <p>Alle, die tragen werden – Partnerin oder Partner, Großeltern, Tagesmutter. Ohne
+            Mehrkosten. Es lohnt sich, wenn alle das Anlegen einmal selbst geübt haben.</p>
+          </div>
+        </details>
+      </div>
+
+      <p class="mt-l"><a class="arrow-link" href="faq.html">Alle 16 Fragen und Antworten <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta__inner">
+      <div>
+        <h2>Termin direkt auswählen</h2>
+        <p>Datum und Uhrzeit wählen, kurz beschreiben, worum es geht – fertig. Keine Anmeldung, kein Konto.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--light" href="termin.html">Termin buchen</a>
       </div>
     </div>
   </section>
@@ -470,33 +537,28 @@
   <div class="wrap">
     <div class="site-footer__grid">
       <div>
-        <a class="brand" href="index.html">
-          <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-            <path d="M14.5 13c-5.5 20 1.5 38 17.5 38s23-18 17.5-38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-            <circle cx="32" cy="29" r="8.5" fill="#c88670"/>
-          </svg>
-          <span class="brand__name">Joanna Lizardo
-            <span class="brand__role">Trageberatung · Physiotherapie</span>
-          </span>
-        </a>
-        <p>Individuelle Trageberatung in Stuttgart Sillenbuch – mit physiotherapeutischem Blick auf Haltung und Entwicklung.</p>
+        <a class="brand" href="index.html" aria-label="Joanna Lizardo – zur Startseite">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 12c-5 20 2 39 18 39s23-19 18-39" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="28" r="8" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+      <span class="brand__name">Joanna Lizardo<span class="brand__role">Trageberatung · Physiotherapie</span></span>
+    </a>
+        <p>Individuelle Trageberatung in Stuttgart-Sillenbuch. Einzeltermine, herstellerunabhängig, mit physiotherapeutischer Grundlage.</p>
       </div>
 
       <nav aria-labelledby="footer-nav-1">
-        <h2 id="footer-nav-1">Angebot</h2>
+        <h2 id="footer-nav-1">Leistungen</h2>
         <ul>
           <li><a href="trageberatung.html">Trageberatung</a></li>
-          <li><a href="preise.html#trage-check">Trage-Check</a></li>
-          <li><a href="preise.html#basisberatung">Basisberatung</a></li>
-          <li><a href="preise.html#folgeberatung">Folgeberatung</a></li>
+          <li><a href="preise.html#trage-check">Trage-Check · 30 €</a></li>
+          <li><a href="preise.html#basisberatung">Basisberatung · 70 €/Std.</a></li>
+          <li><a href="preise.html#folgeberatung">Folgeberatung · 30 €/Std.</a></li>
         </ul>
       </nav>
 
       <nav aria-labelledby="footer-nav-2">
         <h2 id="footer-nav-2">Seiten</h2>
         <ul>
-          <li><a href="ueber-mich.html">Über mich</a></li>
-          <li><a href="preise.html">Angebote &amp; Preise</a></li>
+          <li><a href="termin.html">Termin buchen</a></li>
+          <li><a href="ueber-mich.html">Über mich &amp; Qualifikation</a></li>
           <li><a href="faq.html">Häufige Fragen</a></li>
           <li><a href="kontakt.html">Kontakt &amp; Anfahrt</a></li>
         </ul>
@@ -507,7 +569,7 @@
         <ul>
           <li><a href="mailto:hallo@joanna-lizardo.de">hallo@joanna-lizardo.de</a></li>
           <li><span class="todo">Telefonnummer ergänzen</span></li>
-          <li>Stuttgart-Sillenbuch<br>Termine nach Vereinbarung</li>
+          <li>70619 Stuttgart-Sillenbuch<br>Termine nach Vereinbarung</li>
         </ul>
       </div>
     </div>

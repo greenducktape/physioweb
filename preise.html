@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Angebote &amp; Preise – Trageberatung Stuttgart | Joanna Lizardo</title>
-<meta name="description" content="Trage-Check ab 30 €, Basisberatung 70 €/Stunde, Folgeberatung 30 €/Stunde. Alle Angebote und Preise der Trageberatung in Stuttgart Sillenbuch im Überblick.">
+<meta name="description" content="Trage-Check 30 € pauschal, Basisberatung 70 €/Stunde, Folgeberatung 30 €/Stunde. Alle Leistungen der Trageberatung in Stuttgart-Sillenbuch im Vergleich.">
 <link rel="canonical" href="https://www.joanna-lizardo.de/preise.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Joanna Lizardo">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Joanna Lizardo – Trageberatung Stuttgart">
 <meta property="og:title" content="Angebote &amp; Preise – Trageberatung Stuttgart Sillenbuch">
-<meta property="og:description" content="Trage-Check, Basisberatung und Folgeberatung: transparente Preise für die individuelle Trageberatung bei Joanna Lizardo.">
+<meta property="og:description" content="Drei Formate mit festen Preisen, im direkten Vergleich – plus alle organisatorischen Hinweise.">
 <meta property="og:url" content="https://www.joanna-lizardo.de/preise.html">
 <meta property="og:image" content="https://www.joanna-lizardo.de/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -23,10 +23,12 @@
 <meta property="og:image:alt" content="Trageberatung in Stuttgart Sillenbuch – Joanna Lizardo, Physiotherapeutin B.Sc.">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#3b5341">
+<meta name="theme-color" content="#1c2820">
 
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/main.js" defer></script>
@@ -34,7 +36,7 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://www.joanna-lizardo.de/"},{"@type":"ListItem","position":2,"name":"Angebote & Preise","item":"https://www.joanna-lizardo.de/preise.html"}]},
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://www.joanna-lizardo.de/"},{"@type":"ListItem","position":2,"name":"Preise","item":"https://www.joanna-lizardo.de/preise.html"}]},
     {
       "@type": "OfferCatalog",
       "@id": "https://www.joanna-lizardo.de/preise.html#angebote",
@@ -42,47 +44,20 @@
       "url": "https://www.joanna-lizardo.de/preise.html",
       "provider": { "@id": "https://www.joanna-lizardo.de/#business" },
       "itemListElement": [
-        {
-          "@type": "Offer",
-          "name": "Trage-Check",
-          "description": "Sitz und Einstellung der vorhandenen Trage überprüfen, kleine Anpassungen vornehmen.",
-          "price": "30",
-          "priceCurrency": "EUR",
+        { "@type": "Offer", "name": "Trage-Check", "price": "30", "priceCurrency": "EUR",
           "availability": "https://schema.org/InStock",
-          "itemOffered": { "@type": "Service", "name": "Trage-Check", "serviceType": "Trageberatung" }
-        },
-        {
-          "@type": "Offer",
-          "name": "Basisberatung",
-          "description": "Individuelle Erstberatung: Tragehilfen und Tücher testen, ergonomisch einstellen und anlegen, auf Wunsch Stillen in der Trage. Je weitere 15 Minuten 10 Euro.",
-          "price": "70",
-          "priceCurrency": "EUR",
+          "description": "Sitz und Einstellung der vorhandenen Trage prüfen, kleine Anpassungen vornehmen.",
+          "itemOffered": { "@type": "Service", "name": "Trage-Check", "serviceType": "Trageberatung" } },
+        { "@type": "Offer", "name": "Basisberatung", "price": "70", "priceCurrency": "EUR",
           "availability": "https://schema.org/InStock",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "70",
-            "priceCurrency": "EUR",
-            "unitCode": "HUR",
-            "unitText": "Stunde"
-          },
-          "itemOffered": { "@type": "Service", "name": "Basisberatung", "serviceType": "Trageberatung" }
-        },
-        {
-          "@type": "Offer",
-          "name": "Folgeberatung",
-          "description": "Anpassen und Nachjustieren für bestehende Kundinnen und Kunden, neue Trageoptionen ausprobieren. Je weitere 15 Minuten 10 Euro.",
-          "price": "30",
-          "priceCurrency": "EUR",
+          "description": "Erstberatung: Tragehilfen und Tücher testen, ergonomisch einstellen und anlegen. Je weitere 15 Minuten 10 Euro.",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "70", "priceCurrency": "EUR", "unitCode": "HUR", "unitText": "Stunde" },
+          "itemOffered": { "@type": "Service", "name": "Basisberatung", "serviceType": "Trageberatung" } },
+        { "@type": "Offer", "name": "Folgeberatung", "price": "30", "priceCurrency": "EUR",
           "availability": "https://schema.org/InStock",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "30",
-            "priceCurrency": "EUR",
-            "unitCode": "HUR",
-            "unitText": "Stunde"
-          },
-          "itemOffered": { "@type": "Service", "name": "Folgeberatung", "serviceType": "Trageberatung" }
-        }
+          "description": "Anpassen und Nachjustieren für bestehende Kundinnen und Kunden. Je weitere 15 Minuten 10 Euro.",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "30", "priceCurrency": "EUR", "unitCode": "HUR", "unitText": "Stunde" },
+          "itemOffered": { "@type": "Service", "name": "Folgeberatung", "serviceType": "Trageberatung" } }
       ]
     }
   ]
@@ -95,13 +70,8 @@
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="index.html" aria-label="Joanna Lizardo – zur Startseite">
-      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <path d="M14.5 13c-5.5 20 1.5 38 17.5 38s23-18 17.5-38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="32" cy="29" r="8.5" fill="#c88670"/>
-      </svg>
-      <span class="brand__name">Joanna Lizardo
-        <span class="brand__role">Trageberatung · Physiotherapie</span>
-      </span>
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 12c-5 20 2 39 18 39s23-19 18-39" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="28" r="8" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+      <span class="brand__name">Joanna Lizardo<span class="brand__role">Trageberatung · Physiotherapie</span></span>
     </a>
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">
@@ -111,14 +81,13 @@
 
     <nav class="nav" id="hauptnavigation" aria-label="Hauptnavigation">
       <ul class="nav__list">
-        <li><a class="nav__link" href="index.html">Start</a></li>
         <li><a class="nav__link" href="trageberatung.html">Trageberatung</a></li>
-        <li><a class="nav__link" href="preise.html" aria-current="page">Angebote &amp; Preise</a></li>
+        <li><a class="nav__link" href="preise.html" aria-current="page">Preise</a></li>
         <li><a class="nav__link" href="ueber-mich.html">Über mich</a></li>
         <li><a class="nav__link" href="faq.html">Fragen</a></li>
         <li><a class="nav__link" href="kontakt.html">Kontakt</a></li>
       </ul>
-      <a class="btn btn--sm" href="kontakt.html">Termin anfragen</a>
+      <a class="btn btn--sm" href="termin.html">Termin buchen</a>
     </nav>
   </div>
 </header>
@@ -129,179 +98,218 @@
     <div class="wrap">
       <div class="page-head__inner">
         <nav class="breadcrumb" aria-label="Brotkrumennavigation">
-          <ol><li><a href="index.html">Start</a></li><li><span aria-current="page">Angebote &amp; Preise</span></li></ol>
+          <ol><li><a href="index.html">Start</a></li><li><span aria-current="page">Preise</span></li></ol>
         </nav>
-        <p class="eyebrow">Angebote und Preise</p>
-        <h1>Jede Familie hat unterschiedliche Bedürfnisse</h1>
+        <p class="label"><span class="label__num">02</span><span>Preise</span></p>
+        <h1>Angebote und Preise</h1>
         <p>
-          Deshalb ist auch jede Beratung individuell. Hier findest du meine Angebote und
-          Preise im Überblick – such dir aus, was gerade zu euch passt.
+          Jede Familie hat unterschiedliche Bedürfnisse – deshalb ist auch jede Beratung
+          individuell. Drei Formate, klar abgegrenzt, mit festen Preisen.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="preise-titel">
+  <section class="section">
     <div class="wrap">
-      <h2 id="preise-titel" class="visually-hidden">Übersicht der Angebote</h2>
+      <h2 class="visually-hidden">Übersicht der Angebote</h2>
 
-      <div class="price-grid">
-
-        <article class="price-card reveal" id="trage-check">
-          <p class="price-card__heart" aria-hidden="true">&#129293;</p>
-          <h3>Trage-Check</h3>
-          <p class="price-card__tag">Kurz &amp; effektiv</p>
-          <p class="price-card__intro">
-            Wenn du bereits eine Trage hast und nur unsicher bist, ob alles richtig sitzt.
-          </p>
-          <ul class="price-card__list">
-            <li>Sitz &amp; Einstellung überprüfen</li>
-            <li>kleine Anpassungen mit großer Wirkung</li>
-          </ul>
-          <p class="price-card__price">
-            <span class="price-card__amount">30&nbsp;€</span>
-            <span class="price-card__unit">pauschal</span>
-          </p>
+        <article class="offer" id="trage-check">
+          <div class="offer__title">
+            <p class="offer__tag">01 · Kurz &amp; effektiv</p>
+            <h3>Trage-Check</h3>
+          </div>
+          <div class="offer__body">
+            <p>Wenn du bereits eine Trage hast und nur unsicher bist, ob alles richtig sitzt.</p>
+            <ul class="offer__list"><li>Sitz &amp; Einstellung überprüfen</li><li>kleine Anpassungen mit großer Wirkung</li></ul>
+          </div>
+          <div class="offer__price">
+            <span class="offer__amount">30 €</span>
+            <span class="offer__unit">pauschal · ca. 30 Minuten</span>
+            
+            <a class="btn btn--sm" href="termin.html">Termin buchen</a>
+          </div>
         </article>
-
-        <article class="price-card price-card--featured reveal" id="basisberatung">
-          <span class="price-card__badge">Beliebt</span>
-          <p class="price-card__heart" aria-hidden="true">&#129293;</p>
-          <h3>Basisberatung</h3>
-          <p class="price-card__tag">Der perfekte Einstieg</p>
-          <p class="price-card__intro">
-            Ideal, wenn du noch unsicher bist, welche Trage wirklich zu euch passt – oder
-            eure aktuelle Lösung noch nicht ganz stimmig ist.
-          </p>
-          <ul class="price-card__list">
-            <li>individuelle Beratung zu euch und eurem Alltag</li>
-            <li>Testen verschiedener Tragehilfen und Tücher</li>
-            <li>ergonomisches Einstellen &amp; Anlegen</li>
-            <li>Stillen in der Trage (wenn gewünscht)</li>
-          </ul>
-          <p class="price-card__price">
-            <span class="price-card__amount">70&nbsp;€</span>
-            <span class="price-card__unit">/ Stunde</span>
-            <span class="price-card__note">je weitere 15 Minuten: 10&nbsp;€</span>
-          </p>
+        <article class="offer" id="basisberatung">
+          <div class="offer__title">
+            <p class="offer__tag">02 · Der Einstieg</p>
+            <h3>Basisberatung</h3>
+          </div>
+          <div class="offer__body">
+            <p>Ideal, wenn du noch unsicher bist, welche Trage wirklich zu euch passt – oder eure aktuelle Lösung noch nicht ganz stimmig ist.</p>
+            <ul class="offer__list"><li>individuelle Beratung zu euch und eurem Alltag</li><li>Testen verschiedener Tragehilfen und Tücher</li><li>ergonomisches Einstellen &amp; Anlegen</li><li>Stillen in der Trage (wenn gewünscht)</li></ul>
+          </div>
+          <div class="offer__price">
+            <span class="offer__amount">70 €</span>
+            <span class="offer__unit">/ Stunde · ca. 60 Minuten</span>
+            <span class="offer__note">je weitere 15 Minuten: 10 €</span>
+            <a class="btn btn--sm" href="termin.html">Termin buchen</a>
+          </div>
         </article>
-
-        <article class="price-card reveal" id="folgeberatung">
-          <p class="price-card__heart" aria-hidden="true">&#129293;</p>
-          <h3>Folgeberatung</h3>
-          <p class="price-card__tag">Wenn sich etwas verändert</p>
-          <p class="price-card__intro">
-            Für dich, wenn wir uns schon kennen – z.&nbsp;B. bei Wachstum, neuem
-            Tragesystem oder weiteren Fragen.
-          </p>
-          <ul class="price-card__list">
-            <li>schnelles Anpassen &amp; Nachjustieren</li>
-            <li>neue Trageoptionen ausprobieren</li>
-            <li>gezielte Unterstützung</li>
-          </ul>
-          <p class="price-card__price">
-            <span class="price-card__amount">30&nbsp;€</span>
-            <span class="price-card__unit">/ Stunde</span>
-            <span class="price-card__note">je weitere 15 Minuten: 10&nbsp;€</span>
-          </p>
+        <article class="offer" id="folgeberatung">
+          <div class="offer__title">
+            <p class="offer__tag">03 · Wenn sich etwas verändert</p>
+            <h3>Folgeberatung</h3>
+          </div>
+          <div class="offer__body">
+            <p>Für dich, wenn wir uns schon kennen – etwa bei Wachstum, neuem Tragesystem oder weiteren Fragen.</p>
+            <ul class="offer__list"><li>schnelles Anpassen &amp; Nachjustieren</li><li>neue Trageoptionen ausprobieren</li><li>gezielte Unterstützung</li></ul>
+          </div>
+          <div class="offer__price">
+            <span class="offer__amount">30 €</span>
+            <span class="offer__unit">/ Stunde</span>
+            <span class="offer__note">je weitere 15 Minuten: 10 €</span>
+            <a class="btn btn--sm" href="termin.html">Termin buchen</a>
+          </div>
         </article>
-
-      </div>
-
-      <p class="center mt-l reveal">
-        <a class="btn" href="kontakt.html">Termin anfragen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </p>
     </div>
   </section>
 
-  <section class="section section--sand" aria-labelledby="gutzuwissen-titel">
-    <div class="wrap split split--stretch">
-      <div class="note reveal">
-        <h3 id="gutzuwissen-titel">&#10024; Gut zu wissen</h3>
-        <ul>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg> <span>Anfahrt außerhalb Stuttgart: 0,60&nbsp;€/km</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg> <span>Tragehilfen können nach der Beratung gegen Kaution ausgeliehen werden</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg> <span>Eine Beratung ist auch schon in der Schwangerschaft sinnvoll</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg> <span>Termine in Stuttgart-Sillenbuch und im Raum Stuttgart</span></li>
-        </ul>
+  <section class="section section--sand">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label"><span class="label__num">02.1</span><span>Vergleich</span></p>
+        <h2>Auf einen Blick</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th scope="col">Leistung</th>
+              <th scope="col">Preis</th>
+              <th scope="col">Dauer</th>
+              <th scope="col">Für wen</th>
+              <th scope="col">Tragen zum Testen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Trage-Check</th>
+              <td>30 € pauschal</td>
+              <td>ca. 30 Min.</td>
+              <td>Trage bereits vorhanden</td>
+              <td>nein, wir arbeiten mit eurer Trage</td>
+            </tr>
+            <tr>
+              <th scope="row">Basisberatung</th>
+              <td>70 € / Stunde</td>
+              <td>ca. 60 Min.</td>
+              <td>Erstberatung, auch in der Schwangerschaft</td>
+              <td>ja, alle sechs Systeme</td>
+            </tr>
+            <tr>
+              <th scope="row">Folgeberatung</th>
+              <td>30 € / Stunde</td>
+              <td>nach Bedarf</td>
+              <td>bestehende Kundinnen und Kunden</td>
+              <td>ja, nach Bedarf</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="form__note mt-s">Verlängerung jeweils in 15-Minuten-Schritten, je 10 €.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="label"><span class="label__num">02.2</span><span>Hinweise</span></p>
+        <h2>Gut zu wissen</h2>
+        <dl class="data mt-l">
+          <div>
+            <dt>Anfahrt</dt>
+            <dd>Außerhalb Stuttgarts 0,60 € pro Kilometer<small>Termine in Stuttgart-Sillenbuch und im Raum Stuttgart</small></dd>
+          </div>
+          <div>
+            <dt>Ausleihe</dt>
+            <dd>Tragehilfen gegen Kaution<small>Nach der Beratung im Alltag testen</small></dd>
+          </div>
+          <div>
+            <dt>Schwangerschaft</dt>
+            <dd>Beratung schon vor der Geburt sinnvoll</dd>
+          </div>
+          <div>
+            <dt>Begleitung</dt>
+            <dd>Weitere tragende Personen ohne Aufpreis</dd>
+          </div>
+        </dl>
       </div>
 
-      <div class="note note--rose reveal">
-        <h3>Organisatorisches</h3>
-        <ul>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg> <span>Zahlung vor Ort: <span class="todo">Zahlungsarten ergänzen (z.&nbsp;B. bar / Überweisung / PayPal)</span></span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg> <span>Absage bitte rechtzeitig: <span class="todo">Stornofrist ergänzen</span></span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg> <span>Eine Trageberatung ist in der Regel eine private Leistung und wird nicht von der Krankenkasse übernommen.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg> <span>Alle Preise sind Endpreise. Als Kleinunternehmerin nach §&nbsp;19 UStG weise ich keine Umsatzsteuer aus. <span class="todo">Bitte prüfen, ob das zutrifft</span></span></li>
-        </ul>
+      <div>
+        <p class="label"><span class="label__num">02.3</span><span>Organisation</span></p>
+        <h2>Organisatorisches</h2>
+        <dl class="data mt-l">
+          <div>
+            <dt>Zahlung</dt>
+            <dd><span class="todo">Zahlungsarten ergänzen (z. B. bar, Überweisung, PayPal)</span></dd>
+          </div>
+          <div>
+            <dt>Absage</dt>
+            <dd><span class="todo">Stornofrist ergänzen</span><small>Sag einfach rechtzeitig Bescheid, dann finden wir einen neuen Termin.</small></dd>
+          </div>
+          <div>
+            <dt>Krankenkasse</dt>
+            <dd>Private Leistung<small>Eine Trageberatung wird in der Regel nicht von der Krankenkasse übernommen.</small></dd>
+          </div>
+          <div>
+            <dt>Umsatzsteuer</dt>
+            <dd>Alle Preise sind Endpreise<small>Als Kleinunternehmerin nach § 19 UStG weise ich keine Umsatzsteuer aus. <span class="todo">Bitte prüfen, ob das zutrifft</span></small></dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="wahl-titel">
+  <section class="section section--sand">
     <div class="wrap wrap--narrow">
-      <div class="section-head section-head--center reveal">
-        <p class="eyebrow">Entscheidungshilfe</p>
-        <h2 id="wahl-titel">Welches Angebot passt zu uns?</h2>
+      <div class="section-head">
+        <p class="label"><span class="label__num">02.4</span><span>Entscheidungshilfe</span></p>
+        <h2>Welches Angebot passt zu uns?</h2>
       </div>
-
-      <div class="faq reveal">
-        <details open>
+      <div class="faq">
+        <details open="">
           <summary>Wir erwarten unser erstes Kind</summary>
           <div class="faq__body">
-            <p>
-              Dann ist die <a href="#basisberatung">Basisberatung</a> der richtige Einstieg –
-              gerne schon in der Schwangerschaft. Wir gehen die Grundlagen durch und du
-              probierst verschiedene Systeme aus, ohne dich vorher festlegen zu müssen.
-            </p>
+            <p>Die <a href="#basisberatung">Basisberatung</a> – gerne schon in der Schwangerschaft.
+            Wir gehen die Grundlagen durch und du probierst die verschiedenen Systeme aus, ohne dich
+            vorher festlegen zu müssen.</p>
           </div>
         </details>
         <details>
-          <summary>Wir haben schon eine Trage, sind aber unsicher</summary>
+          <summary>Wir haben eine Trage, sind aber unsicher</summary>
           <div class="faq__body">
-            <p>
-              Der <a href="#trage-check">Trage-Check</a> reicht meistens völlig aus. Häufig
-              sind es wenige Handgriffe – Steghöhe, Rückenteil, Gurtführung –, die den
-              Unterschied machen.
-            </p>
+            <p>Der <a href="#trage-check">Trage-Check</a> reicht meistens aus. Häufig sind es wenige
+            Handgriffe – Steghöhe, Rückenteil, Gurtführung –, die den Unterschied machen.</p>
           </div>
         </details>
         <details>
           <summary>Unser Kind ist gewachsen, es passt nicht mehr</summary>
           <div class="faq__body">
-            <p>
-              Wenn wir uns bereits kennen, ist die <a href="#folgeberatung">Folgeberatung</a>
-              gedacht. Wir stellen neu ein, probieren gegebenenfalls eine Rückenposition aus
-              und schauen, ob ein anderes System inzwischen besser passt.
-            </p>
+            <p>Wenn wir uns bereits kennen, ist die <a href="#folgeberatung">Folgeberatung</a> das
+            richtige Format. Wir stellen neu ein, probieren gegebenenfalls die Rückenposition aus und
+            prüfen, ob inzwischen ein anderes System besser passt.</p>
           </div>
         </details>
         <details>
           <summary>Wir wissen nicht, was wir brauchen</summary>
           <div class="faq__body">
-            <p>
-              Dann schreib mir kurz, wie alt dein Kind ist und was gerade nicht funktioniert.
-              Ich sage dir ehrlich, welches Angebot sinnvoll ist – auch wenn das das
-              günstigere ist.
-            </p>
+            <p>Wähle bei der Terminbuchung „Noch unklar“ und beschreibe kurz, was nicht funktioniert.
+            Ich sage dir, welches Format sinnvoll ist – auch wenn das das günstigere ist.</p>
           </div>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="cta-band reveal">
-        <div class="cta-band__inner">
-          <div>
-            <h2>Termin sichern</h2>
-            <p>Ein paar Zeilen genügen – ich melde mich mit einem Terminvorschlag zurück.</p>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn--light" href="kontakt.html">Jetzt anfragen</a>
-          </div>
-        </div>
+  <section class="cta">
+    <div class="wrap cta__inner">
+      <div>
+        <h2>Termin sichern</h2>
+        <p>Tag und Uhrzeit direkt auswählen – Bestätigung innerhalb von zwei Werktagen.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--light" href="termin.html">Termin buchen</a>
       </div>
     </div>
   </section>
@@ -312,33 +320,28 @@
   <div class="wrap">
     <div class="site-footer__grid">
       <div>
-        <a class="brand" href="index.html">
-          <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-            <path d="M14.5 13c-5.5 20 1.5 38 17.5 38s23-18 17.5-38" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-            <circle cx="32" cy="29" r="8.5" fill="#c88670"/>
-          </svg>
-          <span class="brand__name">Joanna Lizardo
-            <span class="brand__role">Trageberatung · Physiotherapie</span>
-          </span>
-        </a>
-        <p>Individuelle Trageberatung in Stuttgart Sillenbuch – mit physiotherapeutischem Blick auf Haltung und Entwicklung.</p>
+        <a class="brand" href="index.html" aria-label="Joanna Lizardo – zur Startseite">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 12c-5 20 2 39 18 39s23-19 18-39" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="28" r="8" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+      <span class="brand__name">Joanna Lizardo<span class="brand__role">Trageberatung · Physiotherapie</span></span>
+    </a>
+        <p>Individuelle Trageberatung in Stuttgart-Sillenbuch. Einzeltermine, herstellerunabhängig, mit physiotherapeutischer Grundlage.</p>
       </div>
 
       <nav aria-labelledby="footer-nav-1">
-        <h2 id="footer-nav-1">Angebot</h2>
+        <h2 id="footer-nav-1">Leistungen</h2>
         <ul>
           <li><a href="trageberatung.html">Trageberatung</a></li>
-          <li><a href="preise.html#trage-check">Trage-Check</a></li>
-          <li><a href="preise.html#basisberatung">Basisberatung</a></li>
-          <li><a href="preise.html#folgeberatung">Folgeberatung</a></li>
+          <li><a href="preise.html#trage-check">Trage-Check · 30 €</a></li>
+          <li><a href="preise.html#basisberatung">Basisberatung · 70 €/Std.</a></li>
+          <li><a href="preise.html#folgeberatung">Folgeberatung · 30 €/Std.</a></li>
         </ul>
       </nav>
 
       <nav aria-labelledby="footer-nav-2">
         <h2 id="footer-nav-2">Seiten</h2>
         <ul>
-          <li><a href="ueber-mich.html">Über mich</a></li>
-          <li><a href="preise.html">Angebote &amp; Preise</a></li>
+          <li><a href="termin.html">Termin buchen</a></li>
+          <li><a href="ueber-mich.html">Über mich &amp; Qualifikation</a></li>
           <li><a href="faq.html">Häufige Fragen</a></li>
           <li><a href="kontakt.html">Kontakt &amp; Anfahrt</a></li>
         </ul>
@@ -349,7 +352,7 @@
         <ul>
           <li><a href="mailto:hallo@joanna-lizardo.de">hallo@joanna-lizardo.de</a></li>
           <li><span class="todo">Telefonnummer ergänzen</span></li>
-          <li>Stuttgart-Sillenbuch<br>Termine nach Vereinbarung</li>
+          <li>70619 Stuttgart-Sillenbuch<br>Termine nach Vereinbarung</li>
         </ul>
       </div>
     </div>
