@@ -9,27 +9,55 @@ die DSGVO-Situation erheblich und macht die Seite sehr schnell.
 
 ## 1. Designgrundlage
 
-Das Layout setzt das Design-Briefing „Der Präzise Maximalist“ um. Die
-Entscheidungen im Einzelnen:
+Die Seite setzt das übergebene Canva-Design-System um: ein einziger Akzent
+(Violett `#a370fc`), weißer Grund, schwarze Schrift, keine Rundungen, keine
+Schatten, 8-px-Raster und eine flache Typo-Skala, in der die Hierarchie allein
+über das Schriftgewicht entsteht (400 gegen 600).
 
-| Vorgabe aus dem Briefing | Umsetzung |
+| Token aus dem System | Umsetzung |
 |---|---|
-| Vertrauen durch Substanz, viele Informationen, klar strukturiert | Nummerierte Abschnitte (01–06), Datenlisten, Vergleichstabellen statt Fließtext |
-| Sachlich, 0 % verspielt | Keine Emojis, keine Abrundungen über 6 px, keine dekorativen Formen |
-| Gedeckt & natürlich, warme Erdtöne, Terrakotta, Sand | Palette aus Sand (`#f7f2e9`), Waldgrün (`#1c2820`), Terrakotta (`#a34a26`), Moos (`#415a3a`) |
-| Heller *und* dunkler Grundton | Bewusster Wechsel: helle Papierflächen, dunkelgrüne Vollbild-Bänder, Fußzeile dunkel |
-| Schrift mit eigenem Charakter, organisch | **Fraunces** (variable Serif mit SOFT/WONK-Achsen) für Überschriften, **Instrument Sans** für Text |
-| Frisch, klar aus 2026 | Editoriale Rasterlogik, Haarlinien, sehr große Displaygrößen, asymmetrische Spalten |
-| Illustration & Grafik führen, Menschen eher nicht im Bild | Zwei eigene Vektordiagramme statt Fotos: Aufbau einer Tragehilfe, Schema der Trageposition |
-| Nur dezente Hover-Effekte | Sämtliche Scroll-Animationen entfernt; Bewegung nur bei Hover und Zustandswechsel |
-| Terminvereinbarung mit wenig Hürden | Eigene Seite `termin.html` mit Kalender: Tag → Uhrzeit → drei Felder → fertig |
-| Vorerfahrungen und Kenntnisse zeigen | Kennzahlenband auf der Startseite, Datenblock „Kenntnisse und Schwerpunkte“, ausführlicher Werdegang |
+| `primary #a370fc` / `on-primary #ffffff` | Buttons, aktive Zustände, Akzentflächen, ganze Sektionsbänder |
+| `background #ffffff`, `text #000000`, `text-muted #1a1a1a` | exakt übernommen |
+| Typo: display = heading = body, 28 px, 1.3 | eine Familie, zwei Gewichte, `h1`–`h4` mit `font-size: 1em` |
+| Spacing 8 / 16 / 24 / 40 | alle Abstände als Vielfache; keine Zwischenwerte |
+| kein Radius, kein Schatten | Trennung ausschließlich über Kontur und Fläche |
+| `easing: ease`, 180 ms | einzige Motion-Regel, plus `prefers-reduced-motion` |
+| Touch-Ziel 44 × 44 px | alle Buttons, Links, Kalendertage, Zeitfenster |
+| Fokus 2 px Kontur | `outline: 2px solid var(--primary)` mit 2 px Versatz |
 
-Alle Farben, Abstände und Schriftgrößen stehen als Variablen oben in
-`assets/css/style.css` (Abschnitt „2 · Tokens“). Eine Änderung dort wirkt auf
-die gesamte Seite.
+### Bewusste Abweichungen
 
----
+Drei Stellen ließen sich nicht wörtlich übernehmen, ohne die Seite unbrauchbar
+zu machen. Sie sind hier dokumentiert, damit die Entscheidung nachvollziehbar
+bleibt:
+
+1. **Schriftgröße fließend statt fix 28 px.** Das System nennt 28 px und merkt
+   selbst an, dass Komponenten unterhalb von 640 px kleiner werden müssen.
+   Deutsche Komposita wie „physiotherapeutischer“ sind bei 28 px rund 330 px
+   breit. Die Größe wächst deshalb fließend von 18 px (Telefon) auf die vollen
+   28 px ab 1200 px: `clamp(18px, calc(18px + (100vw - 640px) * 0.01786), 28px)`.
+
+2. **Zweiter Breakpoint bei 900 px für Spaltenwechsel.** Mit nur einem
+   Breakpoint bei 640 px entstehen zweispaltige Layouts mit rund 250 px
+   Spaltenbreite – bei diesem Schriftgrad unlesbar und mit Überlauf. 640 px
+   steuert weiterhin Innenabstände und Ränder, die Spaltenumschaltung liegt bei
+   900 px.
+
+3. **Abgeleiteter UI-Grad (16 px).** Navigation, Beschriftungen, Tabellenzellen
+   und Bildunterschriften nutzen 16 px. Das System misst nur display, heading
+   und body; bei 28 px passt die Navigation auf keinem Laptop in eine Zeile.
+
+### Korrektur am Design-System
+
+Das System gibt für Weiß auf `#a370fc` einen Kontrast von 7,2 : 1 an und stuft
+ihn als WCAG-AA-konform ein. Nachgerechnet sind es **3,34 : 1**. Das genügt nur
+für großen Text (ab 24 px beziehungsweise 18,66 px fett) und fällt für normale
+Textgrößen durch. Umgesetzt ist deshalb: Weiß auf Violett nur bei großem Text
+und Buttons ab 44 px Höhe; kleinere Beschriftungen auf violettem Grund stehen in
+Schwarz (`#000000` auf `#a370fc` = 6,28 : 1, AA für alle Größen).
+
+Alle Farben und Abstände stehen als Variablen oben in `assets/css/style.css`
+(Abschnitt „2 · Tokens“).
 
 ## 2. Seitenstruktur
 
@@ -202,12 +230,14 @@ verknüpfte Formularlabels, Statusmeldungen über `aria-live`, Kalender mit
 `aria-pressed` und Tastaturbedienung, alle Farbkombinationen erfüllen WCAG AA
 (geprüft), Beachtung von `prefers-reduced-motion`.
 
-**Performance** – keine externen Requests, zwei self-hostete Schriften mit
-`preload` und `font-display: swap` (zusammen ca. 150 kB für Deutsch), ein CSS
-(ca. 36 kB), ein JS (ca. 10 kB), alle Icons und Diagramme als Inline-SVG.
+**Performance** – keine externen Requests, eine self-hostete Schrift mit
+`preload` und `font-display: swap` (ca. 30 kB für Deutsch), ein CSS (ca. 36 kB),
+ein JS (ca. 10 kB), alle Icons und Diagramme als Inline-SVG.
 
-**Schriftlizenzen** – Fraunces und Instrument Sans stehen unter der SIL Open Font
-License 1.1 und dürfen frei auf der eigenen Website eingesetzt werden.
+**Schriftlizenzen** – Instrument Sans steht unter der SIL Open Font License 1.1
+und darf frei auf der eigenen Website eingesetzt werden. Die Dateien der zuvor
+verwendeten Schrift Fraunces liegen weiterhin unter `assets/fonts/`, werden aber
+nicht mehr geladen – sie können gelöscht werden, sobald diese Variante bleibt.
 
 ---
 
