@@ -822,8 +822,20 @@ table.matrix tbody tr:hover { background: var(--surface-2); }
   a::after { content: " (" attr(href) ")"; font-size: 9pt; }
 }
 
-/* 12 · Foto-Platzhalter ---------------------------------------------------- */
+/* 12 · Foto ---------------------------------------------------------------- */
+/* Das Bild wird geladen, sobald assets/img/joanna.jpg im Repository liegt.
+   Bis dahin bleibt der Platzhalter sichtbar – siehe README, Abschnitt 5.3. */
+.photo { position: relative; aspect-ratio: 4 / 5; }
+.photo__img {
+  display: none;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 35%;
+}
+.photo.is-loaded .photo__img { display: block; }
+.photo.is-loaded .photo-slot { display: none; }
+
 .photo-slot {
+  height: 100%;
   aspect-ratio: 4 / 5;
   display: grid; place-content: center; justify-items: center; gap: var(--s2);
   padding: var(--s4); text-align: center;
@@ -831,11 +843,11 @@ table.matrix tbody tr:hover { background: var(--surface-2); }
   border: 2px dashed var(--primary);
   color: var(--text-muted);
 }
+.photo .photo-slot { aspect-ratio: auto; }
 .photo-slot svg { width: 56px; height: 56px; color: var(--primary); }
 .photo-slot strong { display: block; font-size: var(--fs-ui); font-weight: var(--fw-bold); color: var(--text); }
 .photo-slot span { display: block; font-size: var(--fs-micro); color: var(--text-muted); max-width: 30ch; }
-.photo-slot--wide { aspect-ratio: 3 / 2; }
-.photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+.photo-slot code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .95em; }
 
 /* 13 · Preistafeln --------------------------------------------------------- */
 .plans { display: grid; gap: var(--s3); }

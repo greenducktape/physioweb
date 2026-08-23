@@ -185,36 +185,40 @@ grep -rl 'www.joanna-lizardo.de' . --include='*.html' --include='*.xml' --includ
 
 Zusätzlich in `index.html` im JSON-LD `"streetAddress": "BITTE-ERGAENZEN"` ersetzen.
 
-### 5.3 Fotos einsetzen
+### 5.3 Foto von Joanna einsetzen
 
-Es gibt zwei gestaltete Platzhalter für Fotos von Joanna:
+Die Seite erwartet **eine einzige Datei**:
 
-| Seite | Position | Format |
-|---|---|---|
-| `index.html` | Hero, rechte Spalte | Hochformat 4:5, ca. 900 × 1125 px |
-| `ueber-mich.html` | neben dem Profiltext | Hochformat 4:5, ca. 900 × 1125 px |
-
-Zum Austauschen den kompletten Block
-
-```html
-<div class="photo-slot"> … </div>
+```
+assets/img/joanna.jpg
 ```
 
-ersetzen durch
+Sobald sie im Repository liegt, erscheint das Foto automatisch an beiden
+Stellen – im Hero der Startseite und neben dem Profiltext auf „Über mich“.
+Am HTML muss nichts geändert werden. Fehlt die Datei, bleibt der gestrichelte
+Platzhalter stehen; kaputte Bildsymbole gibt es nicht.
 
-```html
-<img class="photo-slot" src="assets/img/joanna.jpg"
-     alt="Joanna Lizardo, Physiotherapeutin und Trageberaterin"
-     width="900" height="1125" decoding="async">
-```
+**Hochladen ohne Git**, direkt auf GitHub:
 
-Beim Hero-Bild kein `loading="lazy"` setzen – es steht oberhalb der Falz.
-Bilder vorher auf WebP oder komprimiertes JPG bringen, Zielgröße unter 250 kB.
-Für Aufnahmen mit fremden Kindern oder Eltern immer eine schriftliche
-Einwilligung einholen.
+1. github.com/greenducktape/physioweb öffnen
+2. in den Ordner `assets/img/` wechseln
+3. *Add file → Upload files*, die Datei hineinziehen
+4. Dateiname exakt `joanna.jpg` (klein geschrieben), dann *Commit changes*
 
-`assets/img/og-image.png` ist das Vorschaubild für WhatsApp, Facebook & Co.
-(1200 × 630 px) und kann ebenfalls ersetzt werden.
+Vercel deployt danach von allein, das Foto ist nach etwa einer Minute live.
+
+**Zum Bild selbst:** Der Rahmen ist Hochformat 4:5. Ein quadratisches Foto
+passt problemlos – es wird mittig beschnitten, der Ausschnitt liegt etwas
+oberhalb der Mitte (`object-position: 50% 35%`), sodass das Gesicht im oberen
+Drittel sitzt. Sinnvolle Größe: etwa 900 × 1125 px, unter 250 kB. Ist das Foto
+deutlich größer, vorher verkleinern – sonst lädt die Startseite unnötig lang.
+
+Soll der Ausschnitt anders sitzen, genügt eine Zeile in
+`assets/css/style.css` (Abschnitt 12): `object-position` anpassen, kleinere
+Prozentwerte rücken den Ausschnitt nach oben.
+
+`assets/img/og-image.png` ist davon unabhängig – das Vorschaubild für
+WhatsApp, Facebook & Co. (1200 × 630 px).
 
 ### 5.4 Formulare scharf schalten
 

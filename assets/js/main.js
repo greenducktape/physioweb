@@ -47,6 +47,16 @@
     window.addEventListener('resize', function () { if (window.innerWidth >= 1100) { setOpen(false); } });
   }
 
+  /* --- Foto einblenden, sobald die Datei vorhanden ist -------------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-photo]'), function (img) {
+    var zeigen = function () {
+      var box = img.parentNode;
+      if (box) { box.className += ' is-loaded'; }
+    };
+    if (img.complete && img.naturalWidth > 0) { zeigen(); }
+    else { img.addEventListener('load', zeigen); }
+  });
+
   /* --- Jahreszahl -------------------------------------------------------- */
   var year = document.querySelector('[data-current-year]');
   if (year) { year.textContent = String(new Date().getFullYear()); }
