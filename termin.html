@@ -4,30 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Termin buchen – Trageberatung Stuttgart | Joanna Lizardo</title>
-<meta name="description" content="Termin für die Trageberatung in Stuttgart-Sillenbuch direkt online wählen: Tag und Uhrzeit auswählen, kurz beschreiben, worum es geht. Bestätigung in zwei Werktagen.">
+<meta name="description" content="Termin für die Trageberatung im Raum Stuttgart in vier Schritten buchen: Leistung, Adresse, Wunschzeit, Kontakt. Bestätigung innerhalb von zwei Werktagen.">
 <link rel="canonical" href="https://www.joanna-lizardo.de/termin.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Joanna Lizardo">
 <meta name="geo.region" content="DE-BW">
-<meta name="geo.placename" content="Stuttgart-Sillenbuch">
+<meta name="geo.placename" content="Stuttgart">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Joanna Lizardo – Trageberatung Stuttgart">
-<meta property="og:title" content="Termin buchen – Trageberatung Stuttgart Sillenbuch">
-<meta property="og:description" content="Tag und Uhrzeit direkt auswählen. Keine Anmeldung, kein Konto, Bestätigung innerhalb von zwei Werktagen.">
+<meta property="og:title" content="Termin buchen – Trageberatung Raum Stuttgart">
+<meta property="og:description" content="Vier kurze Schritte, keine Anmeldung. Ich komme zu euch nach Hause.">
 <meta property="og:url" content="https://www.joanna-lizardo.de/termin.html">
 <meta property="og:image" content="https://www.joanna-lizardo.de/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Trageberatung in Stuttgart Sillenbuch – Joanna Lizardo, Physiotherapeutin B.Sc.">
+<meta property="og:image:alt" content="Trageberatung im Raum Stuttgart – Joanna Lizardo, Physiotherapeutin B.Sc.">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#a370fc">
+<meta name="theme-color" content="#1c2820">
 
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/main.js" defer></script>
@@ -35,15 +36,10 @@
 {
   "@context": "https://schema.org",
   "@graph": [
-    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://www.joanna-lizardo.de/"},{"@type":"ListItem","position":2,"name":"Termin buchen","item":"https://www.joanna-lizardo.de/termin.html"}]},
-    {
-      "@type": "WebPage",
-      "@id": "https://www.joanna-lizardo.de/termin.html#page",
-      "url": "https://www.joanna-lizardo.de/termin.html",
-      "name": "Termin für die Trageberatung buchen",
-      "inLanguage": "de-DE",
-      "about": { "@id": "https://www.joanna-lizardo.de/#business" }
-    }
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://www.joanna-lizardo.de/"},{"@type":"ListItem","position":2,"name":"Termin","item":"https://www.joanna-lizardo.de/termin.html"}]},
+    { "@type": "WebPage", "@id": "https://www.joanna-lizardo.de/termin.html#page", "url": "https://www.joanna-lizardo.de/termin.html",
+      "name": "Termin für die Trageberatung buchen", "inLanguage": "de-DE",
+      "about": { "@id": "https://www.joanna-lizardo.de/#business" } }
   ]
 }
 </script>
@@ -82,60 +78,106 @@
     <div class="wrap">
       <div class="page-head__inner">
         <nav class="breadcrumb" aria-label="Brotkrumennavigation">
-          <ol><li><a href="index.html">Start</a></li><li><span aria-current="page">Termin buchen</span></li></ol>
+          <ol><li><a href="index.html">Start</a></li><li><span aria-current="page">Termin</span></li></ol>
         </nav>
-        <p class="label"><span class="label__num">06</span><span>Terminwahl</span></p>
+        <p class="label"><span class="label__num">05</span><span>Terminwahl</span></p>
         <h1>Termin buchen</h1>
-        <p>
-          Tag und Uhrzeit auswählen, drei Felder ausfüllen, absenden. Keine Anmeldung,
-          kein Konto. Du bekommst innerhalb von zwei Werktagen eine verbindliche
-          Bestätigung per E-Mail.
-        </p>
+        <p>Vier kurze Schritte. Keine Anmeldung, kein Konto.</p>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap booking">
+    <div class="wrap">
+      <div class="wizard" id="terminstrecke">
+        <ul class="wizard__bar" aria-hidden="true"></ul>
+        <p class="wizard__count" role="status" aria-live="polite"></p>
 
-      <div>
-        <div class="booking__step">
-          <h3><span>Schritt 1</span> Tag wählen</h3>
-          <div class="cal" id="kalender">
-            <div class="cal__head">
-              <button class="cal__nav" type="button" data-cal-prev aria-label="Voriger Monat">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-              </button>
-              <span class="cal__month" aria-live="polite"></span>
-              <button class="cal__nav" type="button" data-cal-next aria-label="Nächster Monat">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-              </button>
-            </div>
-            <div class="cal__weekdays" aria-hidden="true">
-              <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
-            </div>
-            <div class="cal__grid" role="group" aria-label="Tag auswählen"></div>
-            <p class="cal__legend">Auswählbar sind Termine ab übermorgen, Montag bis Samstag.</p>
+        <!-- Schritt 1 -->
+        <section class="wizard__step" data-require="leistung" aria-label="Leistung">
+          <h2>Was brauchst du?</h2>
+          <p class="wizard__hint">Wenn du unsicher bist, wähle das Letzte – ich melde mich dazu.</p>
+          <div class="choices">
+            <button class="choice" type="button" data-group="leistung" data-value="Basisberatung (70 € / Stunde)" aria-pressed="false">
+              <span class="choice__head"><span class="choice__key" aria-hidden="true">A</span> <strong>Basisberatung</strong></span>
+              <span>70 € / Stunde · sechs Tragesysteme zum Testen</span>
+            </button>
+            <button class="choice" type="button" data-group="leistung" data-value="Trage-Check (30 € pauschal)" aria-pressed="false">
+              <span class="choice__head"><span class="choice__key" aria-hidden="true">B</span> <strong>Trage-Check</strong></span>
+              <span>30 € pauschal · wir haben schon eine Trage</span>
+            </button>
+            <button class="choice" type="button" data-group="leistung" data-value="Folgeberatung (30 € / Stunde)" aria-pressed="false">
+              <span class="choice__head"><span class="choice__key" aria-hidden="true">C</span> <strong>Folgeberatung</strong></span>
+              <span>30 € / Stunde · wir kennen uns bereits</span>
+            </button>
+            <button class="choice" type="button" data-group="leistung" data-value="Noch unklar" aria-pressed="false">
+              <span class="choice__head"><span class="choice__key" aria-hidden="true">D</span> <strong>Noch unklar</strong></span>
+              <span>Ich schlage dir das passende Format vor</span>
+            </button>
           </div>
-        </div>
+        </section>
 
-        <div class="booking__step">
-          <h3><span>Schritt 2</span> Uhrzeit wählen</h3>
-          <ul class="slots" id="zeitfenster"></ul>
-          <p class="form__note mt-s" id="zeitfenster-hinweis"></p>
-        </div>
+        <!-- Schritt 2 -->
+        <section class="wizard__step" aria-label="Adresse">
+          <h2>Wohin komme ich?</h2>
+          <p class="wizard__hint">
+            Ich berate bei euch zu Hause. Die Anfahrt kostet 0,60 € pro Kilometer ab Stuttgart –
+            den Betrag nenne ich dir mit der Bestätigung.
+          </p>
+          <div class="form">
+            <p class="field">
+              <label for="f-strasse">Straße und Hausnummer <span class="required">*</span></label>
+              <input type="text" id="f-strasse" name="strasse" autocomplete="street-address" required="">
+            </p>
+            <div class="form__row form__row--2">
+              <p class="field">
+                <label for="f-plz">PLZ <span class="required">*</span></label>
+                <input type="text" id="f-plz" name="plz" inputmode="numeric" autocomplete="postal-code" required="">
+              </p>
+              <p class="field">
+                <label for="f-ort">Ort <span class="required">*</span></label>
+                <input type="text" id="f-ort" name="ort" autocomplete="address-level2" required="">
+              </p>
+            </div>
+          </div>
+        </section>
 
-        <p class="booking__summary" id="termin-zusammenfassung" role="status" aria-live="polite">
-          Noch kein Termin gewählt.
-        </p>
-      </div>
+        <!-- Schritt 3 -->
+        <section class="wizard__step" data-require="termin" aria-label="Wunschtermin">
+          <h2>Wann passt es euch?</h2>
+          <p class="wizard__hint">Wähle einen Tag und eine Uhrzeit. Beides ist ein Wunsch – ich bestätige ihn.</p>
 
-      <div>
-        <div class="booking__step">
-          <h3><span>Schritt 3</span> Angaben zu euch</h3>
+          <div class="booking">
+            <div class="cal" id="kalender">
+              <div class="cal__head">
+                <button class="cal__nav" type="button" data-cal-prev aria-label="Voriger Monat">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                </button>
+                <span class="cal__month" aria-live="polite"></span>
+                <button class="cal__nav" type="button" data-cal-next aria-label="Nächster Monat">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+              <div class="cal__weekdays" aria-hidden="true">
+                <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+              </div>
+              <div class="cal__grid" role="group" aria-label="Tag auswählen"></div>
+              <p class="cal__legend">Ab übermorgen, Montag bis Samstag.</p>
+            </div>
 
-          <!-- Ohne Backend öffnet das Formular das E-Mail-Programm (siehe README). -->
-          <form class="form" data-mailto="1" data-subject="Terminanfrage Trageberatung" novalidate="">
+            <div>
+              <p class="wizard__count">Uhrzeit</p>
+              <ul class="slots" id="zeitfenster"></ul>
+              <p class="form__note mt-s" id="zeitfenster-hinweis"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Schritt 4 -->
+        <section class="wizard__step" aria-label="Kontaktdaten">
+          <h2>Wie erreiche ich dich?</h2>
+          <p class="wizard__hint">Damit ich den Termin bestätigen kann.</p>
+          <div class="form">
             <div class="form__row form__row--2">
               <p class="field">
                 <label for="f-name">Name <span class="required">*</span></label>
@@ -146,71 +188,50 @@
                 <input type="email" id="f-email" name="email" autocomplete="email" required="">
               </p>
             </div>
-
-            <div class="form__row form__row--2">
-              <p class="field">
-                <label for="f-anliegen">Leistung <span class="required">*</span></label>
-                <select id="f-anliegen" name="anliegen" required="">
-                  <option value="Basisberatung (70 € / Stunde)">Basisberatung · 70 € / Stunde</option>
-                  <option value="Trage-Check (30 € pauschal)">Trage-Check · 30 € pauschal</option>
-                  <option value="Folgeberatung (30 € / Stunde)">Folgeberatung · 30 € / Stunde</option>
-                  <option value="Beratung in der Schwangerschaft">Beratung in der Schwangerschaft</option>
-                  <option value="Noch unklar – bitte beraten">Noch unklar – bitte beraten</option>
-                </select>
-              </p>
-              <p class="field">
-                <label for="f-alter">Alter des Kindes / SSW <span class="hint">optional</span></label>
-                <input type="text" id="f-alter" name="alter" placeholder="z. B. 4 Monate oder 32. SSW">
-              </p>
-            </div>
-
             <div class="form__row form__row--2">
               <p class="field">
                 <label for="f-tel">Telefon <span class="hint">optional</span></label>
                 <input type="tel" id="f-tel" name="telefon" autocomplete="tel">
               </p>
               <p class="field">
-                <label for="f-ort">Beratungsort</label>
-                <select id="f-ort" name="ort">
-                  <option value="Bei Joanna in Stuttgart-Sillenbuch">In Stuttgart-Sillenbuch</option>
-                  <option value="Hausbesuch">Hausbesuch (Raum Stuttgart)</option>
-                </select>
+                <label for="f-alter">Alter des Kindes / SSW <span class="hint">optional</span></label>
+                <input type="text" id="f-alter" name="alter" placeholder="z. B. 4 Monate">
               </p>
             </div>
-
             <p class="field">
-              <label for="f-nachricht">Worum geht es? <span class="hint">optional</span></label>
+              <label for="f-nachricht">Noch etwas? <span class="hint">optional</span></label>
               <textarea id="f-nachricht" name="nachricht" placeholder="Habt ihr schon eine Trage? Gibt es etwas, das ich vorher wissen sollte?"></textarea>
             </p>
+          </div>
+        </section>
 
-            <input type="hidden" id="f-termin-datum" name="terminDatum">
-            <input type="hidden" id="f-termin-zeit" name="terminZeit">
+        <!-- Schritt 5 -->
+        <section class="wizard__step" aria-label="Übersicht">
+          <h2>Passt das so?</h2>
+          <p class="wizard__hint">Prüfe die Angaben und sende die Anfrage ab.</p>
+          <dl class="summary" data-uebersicht></dl>
+          <p class="checkbox mt-l">
+            <input type="checkbox" id="f-datenschutz" name="datenschutz" required="">
+            <label for="f-datenschutz">
+              Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin
+              mit der Verarbeitung meiner Angaben einverstanden. <span class="required">*</span>
+            </label>
+          </p>
+        </section>
 
-            <p class="field visually-hidden" aria-hidden="true">
-              <label for="f-website">Bitte nicht ausfüllen</label>
-              <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
-            </p>
+        <p class="form__note" data-fehler role="alert" hidden=""></p>
 
-            <p class="checkbox">
-              <input type="checkbox" id="f-datenschutz" name="datenschutz" required="">
-              <label for="f-datenschutz">
-                Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin
-                mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.
-                <span class="required">*</span>
-              </label>
-            </p>
-
-            <p class="btn-row">
-              <button class="btn btn--clay" type="submit">Terminanfrage senden <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            </p>
-
-            <p class="form__note" role="status" aria-live="polite" hidden=""></p>
-            <p class="form__note">
-              Der gewählte Termin ist ein Wunschtermin. Verbindlich wird er mit meiner
-              Bestätigung – in der Regel innerhalb von zwei Werktagen.
-            </p>
-          </form>
+        <div class="wizard__nav">
+          <button class="btn btn--ghost" type="button" data-back hidden="">Zurück</button>
+          <button class="btn" type="button" data-next>Weiter <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn--clay" type="button" data-send hidden="">Anfrage senden <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
+
+        <p class="form__note mt-s" data-status role="status" aria-live="polite" hidden=""></p>
+        <p class="form__note mt-s">
+          Der Termin ist ein Wunschtermin. Verbindlich wird er mit meiner Bestätigung –
+          in der Regel innerhalb von zwei Werktagen.
+        </p>
       </div>
     </div>
   </section>
@@ -219,26 +240,23 @@
     <div class="wrap">
       <div class="grid grid--3">
         <div class="panel">
-          <h3>Was danach passiert</h3>
+          <h3>Lieber schreiben?</h3>
           <p class="muted text-sm mt-s">
-            Ich prüfe den Wunschtermin und bestätige ihn per E-Mail. Falls er belegt ist,
-            schlage ich zwei Alternativen vor. Vorab bekommst du die Adresse und einen
-            Hinweis, was du mitbringen kannst.
+            <a href="mailto:hallo@joanna-lizardo.de">hallo@joanna-lizardo.de</a> oder
+            <span class="todo">Telefonnummer ergänzen</span>
           </p>
         </div>
         <div class="panel">
-          <h3>Kurzfristig etwas dazwischen?</h3>
+          <h3>Absagen</h3>
           <p class="muted text-sm mt-s">
-            Sag mir einfach Bescheid, wenn ihr krank seid oder es nicht passt. Wir finden
-            einen neuen Termin. <span class="todo">Stornofrist ergänzen</span>
+            Sag rechtzeitig Bescheid, dann finden wir einen neuen Termin.
+            <span class="todo">Stornofrist ergänzen</span>
           </p>
         </div>
         <div class="panel">
-          <h3>Lieber direkt sprechen?</h3>
+          <h3>Anfahrt</h3>
           <p class="muted text-sm mt-s">
-            Schreib mir an
-            <a href="mailto:hallo@joanna-lizardo.de">hallo@joanna-lizardo.de</a>
-            oder ruf an: <span class="todo">Telefonnummer ergänzen</span>
+            0,60 € pro Kilometer ab Stuttgart. Den Betrag bekommst du vorab genannt.
           </p>
         </div>
       </div>
@@ -255,7 +273,7 @@
       <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 12c-5 20 2 39 18 39s23-19 18-39" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="28" r="8" fill="none" stroke="currentColor" stroke-width="4"/></svg>
       <span class="brand__name">Joanna Lizardo<span class="brand__role">Trageberatung · Physiotherapie</span></span>
     </a>
-        <p>Individuelle Trageberatung in Stuttgart-Sillenbuch. Einzeltermine, herstellerunabhängig, mit physiotherapeutischer Grundlage.</p>
+        <p>Trageberatung bei euch zu Hause. Einzeltermine im Raum Stuttgart, herstellerunabhängig, mit physiotherapeutischer Grundlage.</p>
       </div>
 
       <nav aria-labelledby="footer-nav-1">
@@ -274,7 +292,7 @@
           <li><a href="termin.html">Termin buchen</a></li>
           <li><a href="ueber-mich.html">Über mich &amp; Qualifikation</a></li>
           <li><a href="faq.html">Häufige Fragen</a></li>
-          <li><a href="kontakt.html">Kontakt &amp; Anfahrt</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
       </nav>
 
@@ -283,7 +301,7 @@
         <ul>
           <li><a href="mailto:hallo@joanna-lizardo.de">hallo@joanna-lizardo.de</a></li>
           <li><span class="todo">Telefonnummer ergänzen</span></li>
-          <li>70619 Stuttgart-Sillenbuch<br>Termine nach Vereinbarung</li>
+          <li>Hausbesuche im Raum Stuttgart<br>Anfahrt ab Stuttgart 0,60 €/km</li>
         </ul>
       </div>
     </div>

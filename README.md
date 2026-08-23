@@ -63,13 +63,13 @@ Alle Farben und Abstände stehen als Variablen oben in `assets/css/style.css`
 
 | Datei | Inhalt | Haupt-Keyword |
 |---|---|---|
-| `index.html` | Hero, Kennzahlen, Leistungen, sechs Prüfpunkte mit Diagramm, Ablauf, Qualifikation, FAQ | Trageberatung Stuttgart Sillenbuch |
-| `termin.html` | Terminkalender mit Uhrzeitwahl und Anfrageformular | Termin Trageberatung Stuttgart |
+| `index.html` | Hero mit Fotoplatz, Kennzahlen, Leistungen, Ablauf, Qualifikation, FAQ | Trageberatung Stuttgart |
+| `termin.html` | Terminstrecke in fünf Schritten (Leistung, Adresse, Zeit, Kontakt, Übersicht) | Termin Trageberatung Stuttgart |
 | `trageberatung.html` | Ansatz, Vergleich aller sechs Tragesysteme, Rahmen, Abgrenzung | Trageberatung Ablauf |
-| `preise.html` | Drei Angebote, Vergleichstabelle, Organisatorisches, Entscheidungshilfe | Trageberatung Preise |
-| `ueber-mich.html` | Profil, Kenntnisse, Werdegang, Ausbildung, Fortbildungen, Haltung | Physiotherapeutin Stuttgart |
+| `preise.html` | Drei Preistafeln nebeneinander, Anfahrt, Organisatorisches | Trageberatung Preise |
+| `ueber-mich.html` | Profil mit Fotoplatz, Qualifikation auf einen Blick, Haltung | Physiotherapeutin Stuttgart |
 | `faq.html` | 16 Fragen mit FAQ-Markup für Google | Fragen Trageberatung |
-| `kontakt.html` | Formular, Erreichbarkeit, Anfahrt | Kontakt Trageberatung |
+| `kontakt.html` | Formular, Erreichbarkeit, Einzugsgebiet | Kontakt Trageberatung |
 | `impressum.html` · `datenschutz.html` · `404.html` | Rechtstexte und Fehlerseite | – |
 
 Weiter: `robots.txt`, `sitemap.xml`, `site.webmanifest`, `.nojekyll`,
@@ -89,10 +89,10 @@ Manifest aber nicht aufgelöst.
 
 ---
 
-## 4. Terminkalender anpassen
+## 4. Terminstrecke anpassen
 
-Die Zeiten stehen ganz oben in `assets/js/main.js` im Block `TERMINE` und lassen
-sich ohne Programmierkenntnisse ändern:
+Die Buchung läuft in fünf Schritten (Leistung, Adresse, Wunschtermin, Kontakt,
+Übersicht). Die wählbaren Zeiten stehen oben in `assets/js/main.js`:
 
 ```js
 var TERMINE = {
@@ -108,15 +108,47 @@ var TERMINE = {
 ```
 
 Ein Wochentag ohne Eintrag ist automatisch nicht wählbar (aktuell Sonntag).
-Die Auswahl passiert vollständig im Browser; es werden keine Daten gespeichert.
+Von den Preiskarten führt ein Link mit Vorauswahl, z. B.
+`termin.html?leistung=Trage-Check`.
 
-**Wichtig:** Der Kalender kennt keine echte Belegung – er erzeugt eine
-*Terminanfrage*, die du bestätigst. Das ist auf der Seite auch so ausgewiesen.
-Wenn später eine echte Belegungsprüfung gewünscht ist, lässt sich der Kalender
-gegen einen Dienst wie Calendly oder eTermin austauschen; der Rest der Seite
-bleibt unverändert.
+### 4.1 Echte Kalender-Anbindung (Google Calendar)
 
----
+Der eingebaute Kalender zeigt **feste Zeitfenster**, keine echte Belegung. Er
+weiß nicht, ob Joanna am Dienstag schon einen Termin hat. Für eine echte
+Anbindung braucht es einen Dienst zwischen Website und Google-Kalender – eine
+statische Seite kann einen Kalender nicht selbst auslesen, dafür wären
+Server-Zugangsdaten nötig, die niemals im Browser stehen dürfen.
+
+Zwei Wege, beide ohne Programmierung:
+
+| | **Cal.com** | **Calendly** |
+|---|---|---|
+| Kosten | kostenlos, quelloffen | kostenlos in der Basisversion |
+| Serverstandort | EU-Hosting wählbar | USA |
+| Google-Kalender | zweiseitig: belegte Zeiten verschwinden automatisch | zweiseitig |
+| Verfügbarkeiten | in der Oberfläche pflegbar | in der Oberfläche pflegbar |
+| Einbau | ein `<script>`-Schnipsel oder Weiterleitung | ein `<script>`-Schnipsel oder Weiterleitung |
+
+**Empfehlung: Cal.com**, wegen EU-Hosting und Auftragsverarbeitungsvertrag –
+das passt zur datensparsamen Anlage dieser Website.
+
+So läuft die Umstellung ab, sobald ein Konto besteht:
+
+1. Konto anlegen, Google-Kalender verbinden, Verfügbarkeiten eintragen
+   (Joanna pflegt danach nur noch ihren Google-Kalender – belegte Zeiten
+   verschwinden automatisch aus der Buchung).
+2. Drei Terminarten anlegen: Trage-Check 30 Min., Basisberatung 60 Min.,
+   Folgeberatung 60 Min.
+3. In `termin.html` die Schritte 3 (Wunschtermin) und 5 (Übersicht) durch das
+   Einbettungs-Schnipsel ersetzen. Schritte 1, 2 und 4 können bleiben – Adresse
+   und Kind lassen sich in Cal.com als eigene Felder anlegen.
+4. Datenschutzerklärung ergänzen: Abschnitt 5 beschreibt dann eine
+   Datenübermittlung an den Anbieter; ein Einwilligungsbanner wird nötig,
+   sobald das Schnipsel automatisch lädt. Sauberer ist eine Zwei-Klick-Lösung
+   oder eine Weiterleitung auf die Buchungsseite des Anbieters.
+
+Bis dahin funktioniert die eingebaute Strecke vollständig: Sie erzeugt eine
+Terminanfrage, die Joanna bestätigt. Genau so steht es auch auf der Seite.
 
 ## 5. Vor dem Livegang – Checkliste
 
@@ -134,8 +166,8 @@ Suchen mit: `grep -rn 'class="todo"' *.html`
 - [ ] **Hosting-Anbieter + AV-Vertrag** – `datenschutz.html`
 - [ ] **Stand-Datum** der Datenschutzerklärung – `datenschutz.html`
 - [ ] **Zahlungsarten und Stornofrist** – `preise.html`, `termin.html`
+- [ ] **Einzugsgebiet prüfen** – aktuell „Raum Stuttgart“, Anfahrt 0,60 €/km ab Stuttgart
 - [ ] **Trageberatungs-Ausbildung** (Institut, Jahr) – `ueber-mich.html`
-- [ ] **Nächste Haltestelle / Parken** – `kontakt.html`
 
 > Impressum und Datenschutzerklärung sind sorgfältig vorbereitete Vorlagen,
 > **keine Rechtsberatung**. Bitte vor der Veröffentlichung prüfen lassen und die
@@ -153,17 +185,36 @@ grep -rl 'www.joanna-lizardo.de' . --include='*.html' --include='*.xml' --includ
 
 Zusätzlich in `index.html` im JSON-LD `"streetAddress": "BITTE-ERGAENZEN"` ersetzen.
 
-### 5.3 Bilder – bewusst keine Pflicht
+### 5.3 Fotos einsetzen
 
-Dem Briefing folgend führen Illustration und Grafik, nicht Fotografie. Es gibt
-deshalb **keine leeren Fotoplätze**; die Seite ist ohne ein einziges Foto
-vollständig. Falls später doch Bilder gewünscht sind, eignen sich dokumentarische,
-unbearbeitete Aufnahmen von Material und Details (Tuchgewebe, Schnallen, Steg) –
-das passt zum Briefing besser als inszenierte Porträts. Für Aufnahmen mit fremden
-Kindern oder Eltern immer eine schriftliche Einwilligung einholen.
+Es gibt zwei gestaltete Platzhalter für Fotos von Joanna:
+
+| Seite | Position | Format |
+|---|---|---|
+| `index.html` | Hero, rechte Spalte | Hochformat 4:5, ca. 900 × 1125 px |
+| `ueber-mich.html` | neben dem Profiltext | Hochformat 4:5, ca. 900 × 1125 px |
+
+Zum Austauschen den kompletten Block
+
+```html
+<div class="photo-slot"> … </div>
+```
+
+ersetzen durch
+
+```html
+<img class="photo-slot" src="assets/img/joanna.jpg"
+     alt="Joanna Lizardo, Physiotherapeutin und Trageberaterin"
+     width="900" height="1125" decoding="async">
+```
+
+Beim Hero-Bild kein `loading="lazy"` setzen – es steht oberhalb der Falz.
+Bilder vorher auf WebP oder komprimiertes JPG bringen, Zielgröße unter 250 kB.
+Für Aufnahmen mit fremden Kindern oder Eltern immer eine schriftliche
+Einwilligung einholen.
 
 `assets/img/og-image.png` ist das Vorschaubild für WhatsApp, Facebook & Co.
-(1200 × 630 px) und kann ersetzt werden.
+(1200 × 630 px) und kann ebenfalls ersetzt werden.
 
 ### 5.4 Formulare scharf schalten
 
@@ -244,9 +295,14 @@ nicht mehr geladen – sie können gelöscht werden, sobald diese Variante bleib
 ## 9. Inhaltliche Hinweise
 
 - Preise (Trage-Check 30 €, Basisberatung 70 €/Std., Folgeberatung 30 €/Std.,
-  je weitere 15 Minuten 10 €) und „Gut zu wissen“ stammen aus der Vorlage.
-  Angepasst wurde der Ort: **Anfahrt außerhalb Stuttgart 0,60 €/km, Termine in
-  Stuttgart-Sillenbuch und im Raum Stuttgart** – bitte prüfen, ob das passt.
+  je weitere 15 Minuten 10 €) stammen aus der Vorlage.
+- **Die Website ist auf ein reines Hausbesuch-Modell ausgerichtet:** Es gibt
+  keine Praxisräume, Joanna kommt zu den Familien nach Hause, Einzugsgebiet
+  Raum Stuttgart, Anfahrt 0,60 € pro Kilometer ab Stuttgart. Diese Angabe steht
+  auf Startseite, Preisseite, in der Terminstrecke, in den Fragen und im Fuß
+  jeder Seite – beim Ändern also überall anpassen.
+- Im Impressum steht weiterhin eine ladungsfähige Anschrift. Die ist gesetzlich
+  vorgeschrieben, auch wenn dort nicht beraten wird.
 - Die Texte sind bewusst sachlich und vermeiden Heilversprechen. Formulierungen
   wie „gilt als hüftfreundlich“ statt „ist gesund“ sind mit Blick auf das
   Heilmittelwerbegesetz gewählt; bitte beim Umformulieren darauf achten.

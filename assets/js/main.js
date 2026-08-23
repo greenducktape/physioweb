@@ -1,14 +1,13 @@
 /*!
  * Joanna Lizardo – Trageberatung Stuttgart
- * Abhängigkeitsfrei. Navigation, Terminwahl, Formularversand.
- * Bewegung bewusst sparsam: keine Scroll-Effekte, nur Zustandswechsel.
+ * Abhängigkeitsfrei. Navigation, Terminstrecke, Formularversand.
  */
 (function () {
   'use strict';
 
   /* =====================================================================
-     EINSTELLUNGEN – hier können Zeiten ohne Programmierkenntnisse
-     angepasst werden. 0 = Sonntag, 1 = Montag … 6 = Samstag.
+     EINSTELLUNGEN – ohne Programmierkenntnisse anpassbar.
+     0 = Sonntag, 1 = Montag … 6 = Samstag.
      ===================================================================== */
   var TERMINE = {
     zeiten: {
@@ -19,8 +18,8 @@
       5: ['09:00', '11:00', '14:00'],
       6: ['10:00', '12:00']
     },
-    vorlaufTage: 2,      // frühester wählbarer Termin ab heute
-    horizontTage: 84,    // wie weit im Voraus gewählt werden kann
+    vorlaufTage: 2,
+    horizontTage: 84,
     empfaenger: 'hallo@joanna-lizardo.de'
   };
 
@@ -32,7 +31,6 @@
   /* --- Mobile Navigation ------------------------------------------------ */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('hauptnavigation');
-
   if (toggle && nav) {
     var setOpen = function (open) {
       toggle.setAttribute('aria-expanded', String(open));
@@ -42,21 +40,14 @@
     toggle.addEventListener('click', function () {
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');
     });
-    nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) { setOpen(false); }
-    });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) { setOpen(false); } });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
-      }
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
     });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth >= 1024) { setOpen(false); }
-    });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1100) { setOpen(false); } });
   }
 
-  /* --- Jahreszahl in der Fußzeile --------------------------------------- */
+  /* --- Jahreszahl -------------------------------------------------------- */
   var year = document.querySelector('[data-current-year]');
   if (year) { year.textContent = String(new Date().getFullYear()); }
 
@@ -68,178 +59,269 @@
   function langesDatum(d) {
     return WOCHENTAGE[d.getDay()] + ', ' + d.getDate() + '. ' + MONATE[d.getMonth()] + ' ' + d.getFullYear();
   }
+  function mailto(betreff, zeilen) {
+    return 'mailto:' + TERMINE.empfaenger +
+      '?subject=' + encodeURIComponent(betreff) +
+      '&body=' + encodeURIComponent(zeilen.join('\n'));
+  }
 
-  /* --- Terminkalender ---------------------------------------------------- */
-  var cal = document.getElementById('kalender');
+  /* --- Terminstrecke ----------------------------------------------------- */
+  var wizard = document.getElementById('terminstrecke');
 
-  if (cal) {
-    var heute = tagesStart(new Date());
-    var frueheste = new Date(heute); frueheste.setDate(frueheste.getDate() + TERMINE.vorlaufTage);
-    var spaeteste = new Date(heute); spaeteste.setDate(spaeteste.getDate() + TERMINE.horizontTage);
+  if (wizard) {
+    var steps = [].slice.call(wizard.querySelectorAll('.wizard__step'));
+    var bar = wizard.querySelector('.wizard__bar');
+    var count = wizard.querySelector('.wizard__count');
+    var btnBack = wizard.querySelector('[data-back]');
+    var btnNext = wizard.querySelector('[data-next]');
+    var btnSend = wizard.querySelector('[data-send]');
+    var fehler = wizard.querySelector('[data-fehler]');
+    var status = wizard.querySelector('[data-status]');
+    var aktuell = 0;
 
-    var ansicht = new Date(frueheste.getFullYear(), frueheste.getMonth(), 1);
-    var gewaehltesDatum = null;
-    var gewaehlteZeit = null;
+    var daten = { leistung: '', datum: null, zeit: '' };
 
-    var elMonat = cal.querySelector('.cal__month');
-    var elGrid = cal.querySelector('.cal__grid');
-    var elPrev = cal.querySelector('[data-cal-prev]');
-    var elNext = cal.querySelector('[data-cal-next]');
-    var elSlots = document.getElementById('zeitfenster');
-    var elSlotsHint = document.getElementById('zeitfenster-hinweis');
-    var elSummary = document.getElementById('termin-zusammenfassung');
-    var elFeldDatum = document.getElementById('f-termin-datum');
-    var elFeldZeit = document.getElementById('f-termin-zeit');
+    /* Fortschrittsbalken aufbauen */
+    steps.forEach(function () {
+      var li = document.createElement('li');
+      bar.appendChild(li);
+    });
 
-    function waehlbar(d) {
-      if (d < frueheste || d > spaeteste) { return false; }
-      return !!TERMINE.zeiten[d.getDay()];
+    function zeigeSchritt(i) {
+      aktuell = Math.max(0, Math.min(steps.length - 1, i));
+      steps.forEach(function (s, n) { s.setAttribute('data-active', String(n === aktuell)); });
+      [].slice.call(bar.children).forEach(function (li, n) {
+        li.setAttribute('data-done', String(n <= aktuell));
+      });
+      count.textContent = 'Schritt ' + (aktuell + 1) + ' von ' + steps.length;
+      btnBack.hidden = aktuell === 0;
+      btnNext.hidden = aktuell === steps.length - 1;
+      btnSend.hidden = aktuell !== steps.length - 1;
+      fehler.hidden = true;
+      if (aktuell === steps.length - 1) { baueUebersicht(); }
+      var h = steps[aktuell].querySelector('h2');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
     }
 
-    function zeigeSlots() {
-      elSlots.innerHTML = '';
-      if (!gewaehltesDatum) {
-        elSlotsHint.textContent = 'Bitte zuerst einen Tag im Kalender auswählen.';
-        elSlotsHint.hidden = false;
-        return;
-      }
-      var zeiten = TERMINE.zeiten[gewaehltesDatum.getDay()] || [];
-      elSlotsHint.hidden = zeiten.length > 0;
-      if (!zeiten.length) {
-        elSlotsHint.textContent = 'An diesem Tag biete ich keine Termine an.';
-        elSlotsHint.hidden = false;
-        return;
-      }
-      zeiten.forEach(function (z) {
-        var li = document.createElement('li');
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'slot';
-        b.textContent = z + ' Uhr';
-        b.setAttribute('aria-pressed', String(gewaehlteZeit === z));
-        b.addEventListener('click', function () {
-          gewaehlteZeit = z;
-          zeigeSlots();
-          aktualisiere();
+    /* Auswahlkarten (Leistung) */
+    [].slice.call(wizard.querySelectorAll('.choice')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var gruppe = b.getAttribute('data-group');
+        [].slice.call(wizard.querySelectorAll('.choice[data-group="' + gruppe + '"]'))
+          .forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        daten[gruppe] = b.getAttribute('data-value');
+        fehler.hidden = true;
+      });
+    });
+
+    /* Kalender */
+    var cal = wizard.querySelector('#kalender');
+    if (cal) {
+      var heute = tagesStart(new Date());
+      var frueheste = new Date(heute); frueheste.setDate(frueheste.getDate() + TERMINE.vorlaufTage);
+      var spaeteste = new Date(heute); spaeteste.setDate(spaeteste.getDate() + TERMINE.horizontTage);
+      var ansicht = new Date(frueheste.getFullYear(), frueheste.getMonth(), 1);
+
+      var elMonat = cal.querySelector('.cal__month');
+      var elGrid = cal.querySelector('.cal__grid');
+      var elPrev = cal.querySelector('[data-cal-prev]');
+      var elNext = cal.querySelector('[data-cal-next]');
+      var elSlots = wizard.querySelector('#zeitfenster');
+      var elSlotsHint = wizard.querySelector('#zeitfenster-hinweis');
+
+      var waehlbar = function (d) {
+        return d >= frueheste && d <= spaeteste && !!TERMINE.zeiten[d.getDay()];
+      };
+
+      var zeigeSlots = function () {
+        elSlots.innerHTML = '';
+        if (!daten.datum) {
+          elSlotsHint.textContent = 'Bitte zuerst einen Tag auswählen.';
+          elSlotsHint.hidden = false;
+          return;
+        }
+        var zeiten = TERMINE.zeiten[daten.datum.getDay()] || [];
+        elSlotsHint.hidden = zeiten.length > 0;
+        zeiten.forEach(function (z) {
+          var li = document.createElement('li');
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'slot';
+          b.textContent = z + ' Uhr';
+          b.setAttribute('aria-pressed', String(daten.zeit === z));
+          b.addEventListener('click', function () {
+            daten.zeit = z;
+            zeigeSlots();
+            fehler.hidden = true;
+          });
+          li.appendChild(b);
+          elSlots.appendChild(li);
         });
-        li.appendChild(b);
-        elSlots.appendChild(li);
+      };
+
+      var zeichne = function () {
+        elMonat.textContent = MONATE[ansicht.getMonth()] + ' ' + ansicht.getFullYear();
+        elGrid.innerHTML = '';
+        var ersterTag = new Date(ansicht.getFullYear(), ansicht.getMonth(), 1);
+        var offset = (ersterTag.getDay() + 6) % 7;
+        var tage = new Date(ansicht.getFullYear(), ansicht.getMonth() + 1, 0).getDate();
+
+        for (var i = 0; i < offset; i++) { elGrid.appendChild(document.createElement('span')); }
+        for (var t = 1; t <= tage; t++) {
+          var d = new Date(ansicht.getFullYear(), ansicht.getMonth(), t);
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cal__day' + (d.getTime() === heute.getTime() ? ' cal__day--today' : '');
+          b.textContent = String(t);
+          b.setAttribute('aria-label', langesDatum(d));
+          if (!waehlbar(d)) {
+            b.disabled = true;
+          } else {
+            b.setAttribute('aria-pressed', String(!!daten.datum && daten.datum.getTime() === d.getTime()));
+            (function (tag) {
+              b.addEventListener('click', function () {
+                daten.datum = tag; daten.zeit = '';
+                zeichne(); zeigeSlots(); fehler.hidden = true;
+              });
+            })(d);
+          }
+          elGrid.appendChild(b);
+        }
+        elPrev.disabled = new Date(ansicht.getFullYear(), ansicht.getMonth(), 0) < frueheste;
+        elNext.disabled = new Date(ansicht.getFullYear(), ansicht.getMonth() + 1, 1) > spaeteste;
+      };
+
+      elPrev.addEventListener('click', function () {
+        ansicht = new Date(ansicht.getFullYear(), ansicht.getMonth() - 1, 1); zeichne();
+      });
+      elNext.addEventListener('click', function () {
+        ansicht = new Date(ansicht.getFullYear(), ansicht.getMonth() + 1, 1); zeichne();
+      });
+      zeichne(); zeigeSlots();
+    }
+
+    /* Prüfung je Schritt */
+    function feld(name) {
+      var el = wizard.querySelector('[name="' + name + '"]');
+      return el ? el.value.trim() : '';
+    }
+    function pruefe(i) {
+      var s = steps[i];
+      var art = s.getAttribute('data-require');
+      if (art === 'leistung' && !daten.leistung) { return 'Bitte wähle eine Leistung aus.'; }
+      if (art === 'termin') {
+        if (!daten.datum) { return 'Bitte wähle einen Tag aus.'; }
+        if (!daten.zeit) { return 'Bitte wähle eine Uhrzeit aus.'; }
+      }
+      var pflicht = [].slice.call(s.querySelectorAll('[required]'));
+      for (var n = 0; n < pflicht.length; n++) {
+        var f = pflicht[n];
+        if (f.checkValidity()) { continue; }
+        f.focus();
+        /* Eigene Texte statt der Browsermeldung – die kommt sonst in der
+           Browsersprache und nicht auf Deutsch. */
+        if (f.type === 'checkbox') {
+          return 'Bitte bestätige die Datenschutzerklärung.';
+        }
+        if (f.type === 'email' && f.value.trim()) {
+          return 'Bitte gib eine gültige E-Mail-Adresse ein.';
+        }
+        var label = s.querySelector('label[for="' + f.id + '"]');
+        var name = label ? label.textContent.replace('*', '').trim() : 'dieses Feld';
+        return 'Bitte fülle das Feld „' + name + '“ aus.';
+      }
+      return '';
+    }
+
+    function baueUebersicht() {
+      var dl = wizard.querySelector('[data-uebersicht]');
+      var zeilen = [
+        ['Leistung', daten.leistung || '–'],
+        ['Wunschtermin', daten.datum ? langesDatum(daten.datum) + ', ' + daten.zeit + ' Uhr' : '–'],
+        ['Beratungsort', [feld('strasse'), (feld('plz') + ' ' + feld('ort')).trim()].filter(Boolean).join(', ') || '–'],
+        ['Name', feld('name') || '–'],
+        ['E-Mail', feld('email') || '–'],
+        ['Telefon', feld('telefon') || '–'],
+        ['Alter des Kindes / SSW', feld('alter') || '–']
+      ];
+      dl.innerHTML = '';
+      zeilen.forEach(function (z) {
+        var div = document.createElement('div');
+        var dt = document.createElement('dt'); dt.textContent = z[0];
+        var dd = document.createElement('dd'); dd.textContent = z[1];
+        div.appendChild(dt); div.appendChild(dd);
+        dl.appendChild(div);
       });
     }
 
-    function aktualisiere() {
-      if (gewaehltesDatum && gewaehlteZeit) {
-        elSummary.innerHTML = 'Gewählter Wunschtermin: <strong>' + langesDatum(gewaehltesDatum) +
-          ', ' + gewaehlteZeit + ' Uhr</strong>';
-        elFeldDatum.value = iso(gewaehltesDatum);
-        elFeldZeit.value = gewaehlteZeit;
-      } else if (gewaehltesDatum) {
-        elSummary.innerHTML = 'Gewählter Tag: <strong>' + langesDatum(gewaehltesDatum) +
-          '</strong> – bitte noch eine Uhrzeit wählen.';
-        elFeldDatum.value = iso(gewaehltesDatum);
-        elFeldZeit.value = '';
-      } else {
-        elSummary.textContent = 'Noch kein Termin gewählt.';
-        elFeldDatum.value = '';
-        elFeldZeit.value = '';
-      }
-    }
-
-    function zeichne() {
-      elMonat.textContent = MONATE[ansicht.getMonth()] + ' ' + ansicht.getFullYear();
-      elGrid.innerHTML = '';
-
-      var ersterTag = new Date(ansicht.getFullYear(), ansicht.getMonth(), 1);
-      var offset = (ersterTag.getDay() + 6) % 7; // Woche beginnt Montag
-      var tageImMonat = new Date(ansicht.getFullYear(), ansicht.getMonth() + 1, 0).getDate();
-
-      for (var i = 0; i < offset; i++) {
-        elGrid.appendChild(document.createElement('span'));
-      }
-      for (var t = 1; t <= tageImMonat; t++) {
-        var d = new Date(ansicht.getFullYear(), ansicht.getMonth(), t);
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'cal__day' + (d.getTime() === heute.getTime() ? ' cal__day--today' : '');
-        b.textContent = String(t);
-        b.setAttribute('aria-label', langesDatum(d));
-        if (!waehlbar(d)) {
-          b.disabled = true;
-        } else {
-          b.setAttribute('aria-pressed',
-            String(!!gewaehltesDatum && gewaehltesDatum.getTime() === d.getTime()));
-          (function (tag) {
-            b.addEventListener('click', function () {
-              gewaehltesDatum = tag;
-              gewaehlteZeit = null;
-              zeichne();
-              zeigeSlots();
-              aktualisiere();
-            });
-          })(d);
-        }
-        elGrid.appendChild(b);
-      }
-
-      var vorherLetzter = new Date(ansicht.getFullYear(), ansicht.getMonth(), 0);
-      var naechsterErster = new Date(ansicht.getFullYear(), ansicht.getMonth() + 1, 1);
-      elPrev.disabled = vorherLetzter < frueheste;
-      elNext.disabled = naechsterErster > spaeteste;
-    }
-
-    elPrev.addEventListener('click', function () {
-      ansicht = new Date(ansicht.getFullYear(), ansicht.getMonth() - 1, 1);
-      zeichne();
+    btnNext.addEventListener('click', function () {
+      var msg = pruefe(aktuell);
+      if (msg) { fehler.textContent = msg; fehler.hidden = false; return; }
+      zeigeSchritt(aktuell + 1);
     });
-    elNext.addEventListener('click', function () {
-      ansicht = new Date(ansicht.getFullYear(), ansicht.getMonth() + 1, 1);
-      zeichne();
+    btnBack.addEventListener('click', function () { zeigeSchritt(aktuell - 1); });
+
+    btnSend.addEventListener('click', function () {
+      var msg = pruefe(aktuell);
+      if (msg) { fehler.textContent = msg; fehler.hidden = false; return; }
+      var zeilen = [
+        'Leistung: ' + daten.leistung,
+        'Wunschtermin: ' + (daten.datum ? iso(daten.datum) + ' ' + daten.zeit : '–'),
+        '',
+        'Beratungsort (Hausbesuch):',
+        feld('strasse'),
+        (feld('plz') + ' ' + feld('ort')).trim(),
+        '',
+        'Name: ' + feld('name'),
+        'E-Mail: ' + feld('email'),
+        'Telefon: ' + (feld('telefon') || '–'),
+        'Alter des Kindes / SSW: ' + (feld('alter') || '–'),
+        '',
+        'Nachricht:',
+        feld('nachricht') || '–'
+      ];
+      window.location.href = mailto('Terminanfrage Trageberatung – ' + (feld('name') || 'Website'), zeilen);
+      status.hidden = false;
+      status.textContent = 'Dein E-Mail-Programm wurde mit der fertigen Anfrage geöffnet. ' +
+        'Bitte noch auf „Senden“ klicken – du bekommst innerhalb von zwei Werktagen eine Bestätigung.';
     });
 
-    zeichne();
-    zeigeSlots();
-    aktualisiere();
+    /* Vorauswahl über den Link, z. B. termin.html?leistung=Trage-Check */
+    var vorwahl = new URLSearchParams(window.location.search).get('leistung');
+    if (vorwahl) {
+      var treffer = wizard.querySelector('.choice[data-value^="' + vorwahl.replace(/"/g, '') + '"]');
+      if (treffer) { treffer.click(); }
+    }
+
+    zeigeSchritt(0);
   }
 
-  /* --- Formularversand ---------------------------------------------------
-     Ohne Backend wird die fertige Nachricht im E-Mail-Programm geöffnet.
-     Mit Formulardienst: data-mailto entfernen, action/method setzen.
-     ---------------------------------------------------------------------- */
+  /* --- Einfaches Kontaktformular ----------------------------------------- */
   var formulare = document.querySelectorAll('form[data-mailto]');
-
   Array.prototype.forEach.call(formulare, function (form) {
     form.addEventListener('submit', function (e) {
       if (!form.checkValidity()) { return; }
       e.preventDefault();
-
-      var val = function (name) {
-        var f = form.elements[name];
+      var val = function (n) {
+        var f = form.elements[n];
         return f && f.value ? f.value.trim() : '';
       };
-
       var zeilen = [
         'Name: ' + val('name'),
         'E-Mail: ' + val('email'),
         'Telefon: ' + (val('telefon') || '–'),
-        'Leistung: ' + val('anliegen'),
-        'Wunschtermin: ' + ((val('terminDatum') || '–') + ' ' + val('terminZeit')).trim(),
+        'Anliegen: ' + val('anliegen'),
         'Alter des Kindes / SSW: ' + (val('alter') || '–'),
-        'Beratungsort: ' + (val('ort') || '–'),
         '',
         'Nachricht:',
         val('nachricht') || '–'
       ];
-
-      var betreff = form.getAttribute('data-subject') || 'Anfrage Trageberatung';
-      window.location.href = 'mailto:' + TERMINE.empfaenger +
-        '?subject=' + encodeURIComponent(betreff + ' – ' + (val('name') || 'Website')) +
-        '&body=' + encodeURIComponent(zeilen.join('\n'));
-
-      var status = form.querySelector('[role="status"]');
-      if (status) {
-        status.hidden = false;
-        status.textContent = 'Dein E-Mail-Programm wurde mit der fertigen Anfrage geöffnet. ' +
-          'Bitte noch auf „Senden“ klicken. Du bekommst innerhalb von zwei Werktagen eine Bestätigung.';
+      window.location.href = mailto(
+        (form.getAttribute('data-subject') || 'Anfrage') + ' – ' + (val('name') || 'Website'), zeilen);
+      var st = form.querySelector('[role="status"]');
+      if (st) {
+        st.hidden = false;
+        st.textContent = 'Dein E-Mail-Programm wurde mit der fertigen Nachricht geöffnet. Bitte noch auf „Senden“ klicken.';
       }
     });
   });

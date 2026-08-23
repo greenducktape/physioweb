@@ -99,6 +99,8 @@
 /* 3 · Reset --------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
+/* Eigene display-Regeln dürfen das hidden-Attribut nicht aushebeln */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; }
 img, svg, picture, video { display: block; max-width: 100%; height: auto; }
 input, button, textarea, select { font: inherit; color: inherit; }
@@ -365,11 +367,13 @@ a:hover { color: var(--text); }
   border-bottom: 1px solid var(--line);
 }
 @media (min-width: 900px) {
-  .data > div { grid-template-columns: minmax(0, .9fr) minmax(0, 2fr); gap: var(--s3); align-items: baseline; }
+  .data > div { grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: var(--s3); align-items: baseline; }
 }
 .data dt {
-  font-weight: var(--fw-bold); color: var(--primary);
-  overflow-wrap: break-word;  /* Trennung bevorzugt, harter Umbruch nur als Notnagel */
+  /* Beschriftung im UI-Grad: bei 28px passen Wörter wie „Schwerpunkt“
+     nicht in die schmale Spalte und würden hart umbrechen. */
+  font-size: var(--fs-ui); font-weight: var(--fw-bold);
+  letter-spacing: .04em; color: var(--primary);
   hyphens: auto; -webkit-hyphens: auto;
 }
 .data dd { margin: 0; color: var(--text); }
@@ -817,3 +821,125 @@ table.matrix tbody tr:hover { background: var(--surface-2); }
   .section { padding-block: 12px; }
   a::after { content: " (" attr(href) ")"; font-size: 9pt; }
 }
+
+/* 12 · Foto-Platzhalter ---------------------------------------------------- */
+.photo-slot {
+  aspect-ratio: 4 / 5;
+  display: grid; place-content: center; justify-items: center; gap: var(--s2);
+  padding: var(--s4); text-align: center;
+  background: var(--surface);
+  border: 2px dashed var(--primary);
+  color: var(--text-muted);
+}
+.photo-slot svg { width: 56px; height: 56px; color: var(--primary); }
+.photo-slot strong { display: block; font-size: var(--fs-ui); font-weight: var(--fw-bold); color: var(--text); }
+.photo-slot span { display: block; font-size: var(--fs-micro); color: var(--text-muted); max-width: 30ch; }
+.photo-slot--wide { aspect-ratio: 3 / 2; }
+.photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 13 · Preistafeln --------------------------------------------------------- */
+.plans { display: grid; gap: var(--s3); }
+@media (min-width: 900px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; } }
+.plan {
+  display: flex; flex-direction: column;
+  padding: var(--s3);
+  border: 2px solid var(--text);
+  background: var(--background);
+}
+@media (min-width: 900px) {
+  .plan { padding: var(--s4); border-right-width: 0; }
+  .plan:last-child { border-right-width: 2px; }
+}
+.plan--featured { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.plan--featured h3, .plan--featured .plan__price { color: var(--on-primary); }
+.plan--featured .plan__meta, .plan--featured .plan__list li { color: var(--on-primary); }
+.plan--featured .plan__list li::before { background: var(--on-primary); }
+@media (min-width: 900px) { .plan--featured { border-right-width: 2px; } }
+
+.plan__flag {
+  font-size: var(--fs-micro); font-weight: var(--fw-bold);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--primary);
+  margin-bottom: var(--s2); min-height: 1.2em;
+}
+.plan h3 { margin-bottom: var(--s2); }
+.plan__price {
+  display: block; font-weight: var(--fw-bold); line-height: 1;
+  margin-bottom: var(--s1);
+}
+.plan--featured .plan__flag { color: var(--on-primary); }
+.plan__meta { font-size: var(--fs-ui); color: var(--text-muted); margin-bottom: var(--s3); }
+.plan__list {
+  list-style: none; padding: 0; margin: 0 0 var(--s3);
+  display: grid; gap: var(--s2); font-size: var(--fs-ui); color: var(--text-muted);
+}
+.plan__list li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--s2); align-items: baseline; }
+.plan__list li::before { content: ""; width: 16px; height: 4px; background: var(--primary); }
+.plan .btn { margin-top: auto; }
+.plan--featured .btn { --btn-bg: var(--background); --btn-fg: var(--primary); --btn-bd: var(--background); }
+.plan--featured .btn:hover { --btn-bg: var(--text); --btn-fg: var(--background); --btn-bd: var(--text); }
+
+/* Anfahrt-Hinweis */
+.travel {
+  display: grid; gap: var(--s2); align-items: center;
+  padding: var(--s3); margin-top: var(--s3);
+  background: var(--primary-soft);
+  border-left: 8px solid var(--primary);
+}
+@media (min-width: 900px) { .travel { grid-template-columns: auto minmax(0, 1fr); gap: var(--s3); } }
+.travel strong { font-weight: var(--fw-bold); white-space: nowrap; }
+.travel span { font-size: var(--fs-ui); color: var(--text-muted); }
+
+/* 14 · Schrittformular ----------------------------------------------------- */
+.wizard { max-width: 46rem; }
+.wizard__bar {
+  display: flex; gap: 4px; margin-bottom: var(--s3);
+  list-style: none; padding: 0;
+}
+.wizard__bar li { flex: 1; height: 6px; background: var(--line); }
+.wizard__bar li[data-done="true"] { background: var(--primary); }
+.wizard__count {
+  font-size: var(--fs-ui); font-weight: var(--fw-bold);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--primary);
+  margin-bottom: var(--s2);
+}
+.wizard__step { display: none; }
+.wizard__step[data-active="true"] { display: block; }
+.wizard__step h2 { margin-bottom: var(--s2); }
+.wizard__hint { color: var(--text-muted); font-size: var(--fs-ui); margin-bottom: var(--s3); }
+.wizard__nav {
+  display: flex; flex-wrap: wrap; gap: var(--s2);
+  margin-top: var(--s4); padding-top: var(--s3);
+  border-top: 2px solid var(--text);
+}
+.wizard__nav .btn--ghost { margin-right: auto; }
+
+.choices { display: grid; gap: var(--s2); margin-bottom: var(--s2); }
+.choice {
+  display: grid; gap: var(--s1); width: 100%;
+  padding: var(--s3); text-align: left;
+  background: var(--background); border: 2px solid var(--text); color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+              color var(--dur) var(--ease);
+}
+.choice:hover { border-color: var(--primary); background: var(--primary-soft); }
+.choice[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.choice strong { font-weight: var(--fw-bold); }
+.choice span { font-size: var(--fs-ui); color: var(--text-muted); }
+.choice[aria-pressed="true"] span { color: var(--on-primary); }
+.choice__key {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; flex: none;
+  border: 2px solid currentColor;
+  font-size: var(--fs-micro); font-weight: var(--fw-bold);
+}
+.choice__head { display: flex; align-items: center; gap: var(--s2); }
+
+.summary { border-top: 2px solid var(--text); }
+.summary > div {
+  display: grid; gap: var(--s1); padding-block: var(--s2);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 640px) { .summary > div { grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: var(--s3); } }
+.summary dt { font-size: var(--fs-ui); font-weight: var(--fw-bold); color: var(--primary); }
+.summary dd { margin: 0; font-size: var(--fs-ui); }
