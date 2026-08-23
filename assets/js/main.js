@@ -23,6 +23,29 @@
     empfaenger: 'hallo@joanna-lizardo.de'
   };
 
+  /* =====================================================================
+     CAL.COM – echte Kalenderanbindung.
+     Sobald `benutzer` gesetzt ist, ersetzt die Cal.com-Buchung die eigene
+     Terminstrecke. Den Wert findest du in deiner Buchungsadresse:
+     cal.com/DEIN-BENUTZERNAME  ->  hier ohne Schrägstriche eintragen.
+     Die Kurznamen der Terminarten stehen bei Cal.com unter "Event Types".
+     Ein API-Schlüssel wird NICHT gebraucht und darf hier nie stehen –
+     diese Datei ist für jeden im Netz lesbar.
+     ===================================================================== */
+  var CAL = {
+    benutzer: 'joanna-lizardo-trageberatung',
+    /* Bei Cal.com existiert bisher nur der Standardtermin "30min", deshalb
+       führen alle drei Leistungen vorerst dorthin. Sobald bei Cal.com eigene
+       Terminarten angelegt sind (Event Types), hier deren Kurznamen eintragen –
+       zum Beispiel 'basisberatung'. Mehr dazu in der README, Abschnitt 4.1. */
+    terminarten: {
+      'Basisberatung': '30min',
+      'Trage-Check': '30min',
+      'Folgeberatung': '30min'
+    },
+    standard: '30min'
+  };
+
   var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli',
                 'August', 'September', 'Oktober', 'November', 'Dezember'];
   var WOCHENTAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag',
@@ -75,10 +98,56 @@
       '&body=' + encodeURIComponent(zeilen.join('\n'));
   }
 
-  /* --- Terminstrecke ----------------------------------------------------- */
+  /* --- Cal.com: Einwilligung einholen, dann Kalender laden --------------- */
+  var calBereich = document.getElementById('cal-bereich');
+
+  if (calBereich && CAL.benutzer) {
+    var eigeneStrecke = document.getElementById('terminstrecke');
+    if (eigeneStrecke) { eigeneStrecke.hidden = true; }
+    calBereich.hidden = false;
+
+    var knopf = calBereich.querySelector('[data-consent-load]');
+    var rahmen = calBereich.querySelector('.cal-frame');
+    var box = calBereich.querySelector('.consent');
+
+    knopf.addEventListener('click', function () {
+      knopf.disabled = true;
+      knopf.textContent = 'Kalender wird geladen …';
+
+      /* Offizielles Cal.com-Einbettungsskript, erst nach dem Klick */
+      (function (C, A, L) {
+        var d = C.document;
+        C.Cal = C.Cal || function () {
+          var cal = C.Cal, ar = arguments;
+          if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; }
+          if (ar[0] === L) {
+            var api = function () { api.q.push(arguments); };
+            api.q = []; C.Cal.ns[ar[1]] = api; cal.q.push(ar); return;
+          }
+          cal.q.push(ar);
+        };
+      })(window, 'https://app.cal.com/embed/embed.js', 'init');
+
+      var wunsch = new URLSearchParams(window.location.search).get('leistung') || '';
+      var slug = CAL.terminarten[wunsch] || CAL.standard;
+
+      window.Cal('init', { origin: 'https://cal.com' });
+      window.Cal('inline', {
+        elementOrSelector: '.cal-frame',
+        calLink: CAL.benutzer + '/' + slug,
+        layout: 'month_view'
+      });
+      window.Cal('ui', { hideEventTypeDetails: false, layout: 'month_view' });
+
+      box.hidden = true;
+      rahmen.setAttribute('aria-label', 'Terminkalender');
+    });
+  }
+
+  /* --- Eigene Terminstrecke (aktiv, solange Cal.com nicht gesetzt ist) ---- */
   var wizard = document.getElementById('terminstrecke');
 
-  if (wizard) {
+  if (wizard && !(calBereich && CAL.benutzer)) {
     var steps = [].slice.call(wizard.querySelectorAll('.wizard__step'));
     var bar = wizard.querySelector('.wizard__bar');
     var count = wizard.querySelector('.wizard__count');

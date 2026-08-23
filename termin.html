@@ -89,6 +89,27 @@
 
   <section class="section">
     <div class="wrap">
+
+      <!-- Cal.com: wird nur sichtbar, wenn in main.js ein Benutzername gesetzt ist.
+           Nichts Externes lädt vor dem Klick auf den Knopf. -->
+      <div id="cal-bereich" hidden="">
+        <div class="consent">
+          <h2>Terminkalender laden</h2>
+          <p>
+            Die Buchung läuft über Cal.com. Beim Laden werden deine IP-Adresse und
+            technische Angaben deines Browsers an Cal.com übertragen und Cookies
+            gesetzt. Vorher passiert nichts.
+          </p>
+          <button class="btn" type="button" data-consent-load>Kalender laden</button>
+          <p class="form__note consent__meta">
+            Lieber ohne? Schreib mir an
+            <a href="mailto:hallo@joanna-lizardo.de">hallo@joanna-lizardo.de</a> –
+            mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.
+          </p>
+        </div>
+        <div class="cal-frame"></div>
+      </div>
+
       <div class="wizard" id="terminstrecke">
         <ul class="wizard__bar" aria-hidden="true"></ul>
         <p class="wizard__count" role="status" aria-live="polite"></p>

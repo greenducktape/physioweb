@@ -111,44 +111,75 @@ Ein Wochentag ohne Eintrag ist automatisch nicht wählbar (aktuell Sonntag).
 Von den Preiskarten führt ein Link mit Vorauswahl, z. B.
 `termin.html?leistung=Trage-Check`.
 
-### 4.1 Echte Kalender-Anbindung (Google Calendar)
+### 4.1 Cal.com – Anbindung an den Google-Kalender
 
-Der eingebaute Kalender zeigt **feste Zeitfenster**, keine echte Belegung. Er
-weiß nicht, ob Joanna am Dienstag schon einen Termin hat. Für eine echte
-Anbindung braucht es einen Dienst zwischen Website und Google-Kalender – eine
-statische Seite kann einen Kalender nicht selbst auslesen, dafür wären
-Server-Zugangsdaten nötig, die niemals im Browser stehen dürfen.
+**Die Anbindung ist aktiv.** Buchungsadresse:
+`cal.com/joanna-lizardo-trageberatung`
 
-Zwei Wege, beide ohne Programmierung:
+Auf der Seite „Termin buchen“ erscheint der Cal.com-Kalender; die frühere
+eigene Terminstrecke ist dadurch abgeschaltet (der Code bleibt als Rückfalllösung
+liegen und wird wieder aktiv, sobald `benutzer` in `assets/js/main.js` leer ist).
 
-| | **Cal.com** | **Calendly** |
+**Noch offen: eigene Terminarten**
+
+Bei Cal.com existiert bisher nur der Standardtermin `30min`. Deshalb führen
+aktuell alle drei Leistungen dorthin. Sinnvoll wären drei eigene Terminarten:
+
+| Terminart | Kurzname | Dauer |
 |---|---|---|
-| Kosten | kostenlos, quelloffen | kostenlos in der Basisversion |
-| Serverstandort | EU-Hosting wählbar | USA |
-| Google-Kalender | zweiseitig: belegte Zeiten verschwinden automatisch | zweiseitig |
-| Verfügbarkeiten | in der Oberfläche pflegbar | in der Oberfläche pflegbar |
-| Einbau | ein `<script>`-Schnipsel oder Weiterleitung | ein `<script>`-Schnipsel oder Weiterleitung |
+| Basisberatung | `basisberatung` | 60 Min. |
+| Trage-Check | `trage-check` | 30 Min. |
+| Folgeberatung | `folgeberatung` | 60 Min. |
 
-**Empfehlung: Cal.com**, wegen EU-Hosting und Auftragsverarbeitungsvertrag –
-das passt zur datensparsamen Anlage dieser Website.
+Anlegen unter *Event Types*, danach in `assets/js/main.js` im Block `CAL` die
+Kurznamen eintragen:
 
-So läuft die Umstellung ab, sobald ein Konto besteht:
+```js
+terminarten: {
+  'Basisberatung': 'basisberatung',
+  'Trage-Check':   'trage-check',
+  'Folgeberatung': 'folgeberatung'
+},
+standard: 'basisberatung'
+```
 
-1. Konto anlegen, Google-Kalender verbinden, Verfügbarkeiten eintragen
-   (Joanna pflegt danach nur noch ihren Google-Kalender – belegte Zeiten
-   verschwinden automatisch aus der Buchung).
-2. Drei Terminarten anlegen: Trage-Check 30 Min., Basisberatung 60 Min.,
-   Folgeberatung 60 Min.
-3. In `termin.html` die Schritte 3 (Wunschtermin) und 5 (Übersicht) durch das
-   Einbettungs-Schnipsel ersetzen. Schritte 1, 2 und 4 können bleiben – Adresse
-   und Kind lassen sich in Cal.com als eigene Felder anlegen.
-4. Datenschutzerklärung ergänzen: Abschnitt 5 beschreibt dann eine
-   Datenübermittlung an den Anbieter; ein Einwilligungsbanner wird nötig,
-   sobald das Schnipsel automatisch lädt. Sauberer ist eine Zwei-Klick-Lösung
-   oder eine Weiterleitung auf die Buchungsseite des Anbieters.
+Damit wählt der Link von den Preistafeln (`termin.html?leistung=Trage-Check`)
+automatisch die passende Terminart vor.
 
-Bis dahin funktioniert die eingebaute Strecke vollständig: Sie erzeugt eine
-Terminanfrage, die Joanna bestätigt. Genau so steht es auch auf der Seite.
+**Ebenfalls empfohlen:** bei jeder Terminart unter *Advanced → Booking questions*
+zwei Pflichtfelder ergänzen – **Adresse des Beratungsortes** (wegen der Anfahrt)
+und **Alter des Kindes / SSW**. Ohne diese Felder fehlen Joanna genau die
+Angaben, die die frühere Strecke abgefragt hat.
+
+**Verfügbarkeiten pflegen**
+
+Unter *Availability* bei Cal.com. Ist der Google-Kalender verbunden
+(*Settings → Calendars*), verschwinden belegte Zeiten automatisch aus der
+Buchung, und bestätigte Termine landen direkt im Google-Kalender. Ab dann
+pflegt Joanna nur noch ihren gewohnten Kalender.
+
+**Wie die Einwilligung gelöst ist**
+
+Der Kalender lädt nicht von selbst. Besucherinnen sehen zuerst einen Hinweis mit
+der Schaltfläche „Kalender laden“; erst der Klick lädt das Skript von
+`app.cal.com`. Vorher geht keine einzige Anfrage nach außen – mit
+mitgeschnittenem Netzwerkverkehr geprüft. Dadurch bleibt die Seite im
+Auslieferungszustand frei von externen Diensten, die Einwilligung nach
+Art. 6 Abs. 1 lit. a DSGVO ist sauber eingeholt, und ein Cookie-Banner wird
+nicht nötig.
+
+Abschnitt 5a der Datenschutzerklärung beschreibt das bereits. Dort sind noch
+zwei Stellen gelb markiert: Auftragsverarbeitungsvertrag mit Cal.com bestätigen
+und Serverstandort ergänzen (EU-Hosting ist bei Cal.com wählbar).
+
+**Kein API-Schlüssel**
+
+Für die Einbettung wird **kein** Cal.com-API-Schlüssel gebraucht, und es darf
+auch keiner in dieses Repository. Alle Dateien hier sind öffentlich lesbar; ein
+`cal_live_`-Schlüssel gewährt vollen Zugriff auf das Cal.com-Konto. Schlüssel
+sind nur für serverseitige Automatisierung gedacht. Ist versehentlich einer
+öffentlich geworden, sofort unter *Settings → Developer → API keys* widerrufen
+und neu erzeugen.
 
 ## 5. Vor dem Livegang – Checkliste
 
