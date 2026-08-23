@@ -216,37 +216,26 @@ grep -rl 'www.joanna-lizardo.de' . --include='*.html' --include='*.xml' --includ
 
 Zusätzlich in `index.html` im JSON-LD `"streetAddress": "BITTE-ERGAENZEN"` ersetzen.
 
-### 5.3 Foto von Joanna einsetzen
+### 5.3 Foto von Joanna
 
-Die Seite erwartet **eine einzige Datei**:
+**Ist eingesetzt.** Die Datei liegt unter `assets/img/joanna.jpg` und erscheint
+an zwei Stellen: im Hero der Startseite und neben dem Profiltext auf
+„Über mich“.
 
-```
-assets/img/joanna.jpg
-```
+Das hochgeladene Original war 2048 × 2048 px und 2,4 MB groß. Für die Website
+wurde es auf **1200 × 1500 px (4:5) und 182 kB** gebracht – mittig beschnitten,
+Metadaten entfernt, progressives JPEG. Das Original bleibt in der Git-Historie
+erhalten.
 
-Sobald sie im Repository liegt, erscheint das Foto automatisch an beiden
-Stellen – im Hero der Startseite und neben dem Profiltext auf „Über mich“.
-Am HTML muss nichts geändert werden. Fehlt die Datei, bleibt der gestrichelte
-Platzhalter stehen; kaputte Bildsymbole gibt es nicht.
+**Foto austauschen:** einfach eine neue Datei unter demselben Namen ablegen
+(auf GitHub: Ordner `assets/img/` → *Add file → Upload files*). Bitte vorher
+verkleinern – als Faustregel 1200 × 1500 px und unter 250 kB. Ein 2-MB-Bild
+verlangsamt die Startseite deutlich, gerade auf dem Handy.
 
-**Hochladen ohne Git**, direkt auf GitHub:
-
-1. github.com/greenducktape/physioweb öffnen
-2. in den Ordner `assets/img/` wechseln
-3. *Add file → Upload files*, die Datei hineinziehen
-4. Dateiname exakt `joanna.jpg` (klein geschrieben), dann *Commit changes*
-
-Vercel deployt danach von allein, das Foto ist nach etwa einer Minute live.
-
-**Zum Bild selbst:** Der Rahmen ist Hochformat 4:5. Ein quadratisches Foto
-passt problemlos – es wird mittig beschnitten, der Ausschnitt liegt etwas
-oberhalb der Mitte (`object-position: 50% 35%`), sodass das Gesicht im oberen
-Drittel sitzt. Sinnvolle Größe: etwa 900 × 1125 px, unter 250 kB. Ist das Foto
-deutlich größer, vorher verkleinern – sonst lädt die Startseite unnötig lang.
-
-Soll der Ausschnitt anders sitzen, genügt eine Zeile in
-`assets/css/style.css` (Abschnitt 12): `object-position` anpassen, kleinere
-Prozentwerte rücken den Ausschnitt nach oben.
+**Ausschnitt ändern:** In `assets/css/style.css`, Abschnitt 12, steht
+`object-position: center`. Bei einer quadratischen Vorlage wird nur seitlich
+beschnitten; ein Hochformat-Foto lässt sich mit Werten wie `50% 25%` weiter
+nach oben rücken.
 
 `assets/img/og-image.png` ist davon unabhängig – das Vorschaubild für
 WhatsApp, Facebook & Co. (1200 × 630 px).

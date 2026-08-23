@@ -829,7 +829,7 @@ table.matrix tbody tr:hover { background: var(--surface-2); }
 .photo__img {
   display: none;
   width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 35%;
+  object-fit: cover; object-position: center;
 }
 .photo.is-loaded .photo__img { display: block; }
 .photo.is-loaded .photo-slot { display: none; }
