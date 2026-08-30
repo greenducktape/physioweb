@@ -63,12 +63,10 @@ Alle Farben und Abstände stehen als Variablen oben in `assets/css/style.css`
 
 | Datei | Inhalt | Haupt-Keyword |
 |---|---|---|
-| `index.html` | Hero mit Fotoplatz, Kennzahlen, Leistungen, Ablauf, Qualifikation, FAQ | Trageberatung Stuttgart |
-| `termin.html` | Terminstrecke in fünf Schritten (Leistung, Adresse, Zeit, Kontakt, Übersicht) | Termin Trageberatung Stuttgart |
-| `trageberatung.html` | Ansatz, Vergleich aller sechs Tragesysteme, Rahmen, Abgrenzung | Trageberatung Ablauf |
-| `preise.html` | Drei Preistafeln nebeneinander, Anfahrt, Organisatorisches | Trageberatung Preise |
-| `ueber-mich.html` | Profil mit Fotoplatz, Qualifikation auf einen Blick, Haltung | Physiotherapeutin Stuttgart |
-| `faq.html` | 16 Fragen mit FAQ-Markup für Google | Fragen Trageberatung |
+| `index.html` | Hero, Kurzprofil, drei Formate, Rahmen, Ablauf | Trageberatung Stuttgart Ostfildern |
+| `termin.html` | Terminbuchung über Cal.com (mit Einwilligung) | Termin Trageberatung |
+| `preise.html` | Drei Preistafeln, Hinweise, Entscheidungshilfe | Trageberatung Preise |
+| `ueber-mich.html` | Persönliches Profil mit Foto, Qualifikation, Fortbildungen | Physiotherapeutin Stuttgart |
 | `kontakt.html` | Formular, Erreichbarkeit, Einzugsgebiet | Kontakt Trageberatung |
 | `impressum.html` · `datenschutz.html` · `404.html` | Rechtstexte und Fehlerseite | – |
 
@@ -216,29 +214,27 @@ grep -rl 'www.joanna-lizardo.de' . --include='*.html' --include='*.xml' --includ
 
 Zusätzlich in `index.html` im JSON-LD `"streetAddress": "BITTE-ERGAENZEN"` ersetzen.
 
-### 5.3 Foto von Joanna
+### 5.3 Bilder
 
-**Ist eingesetzt.** Die Datei liegt unter `assets/img/joanna.jpg` und erscheint
-an zwei Stellen: im Hero der Startseite und neben dem Profiltext auf
-„Über mich“.
+Die Seite nutzt zwei Bilder, beide optional – fehlt eines, steht dort ein
+gestrichelter Platzhalter statt eines kaputten Bildsymbols.
 
-Das hochgeladene Original war 2048 × 2048 px und 2,4 MB groß. Für die Website
-wurde es auf **1200 × 1500 px (4:5) und 182 kB** gebracht – mittig beschnitten,
-Metadaten entfernt, progressives JPEG. Das Original bleibt in der Git-Historie
-erhalten.
+| Datei | Wo | Status |
+|---|---|---|
+| `assets/img/joanna.jpg` | Über mich, neben dem Profiltext | vorhanden |
+| `assets/img/hero.jpg` | Startseite, Hero | **fehlt noch** |
 
-**Foto austauschen:** einfach eine neue Datei unter demselben Namen ablegen
-(auf GitHub: Ordner `assets/img/` → *Add file → Upload files*). Bitte vorher
-verkleinern – als Faustregel 1200 × 1500 px und unter 250 kB. Ein 2-MB-Bild
-verlangsamt die Startseite deutlich, gerade auf dem Handy.
+Beide im Hochformat 4:5, empfohlen 1200 × 1500 px und unter 250 kB. Zum
+Hochladen auf GitHub: Ordner `assets/img/` → *Add file → Upload files*, exakter
+Dateiname, *Commit changes*. Vercel deployt danach automatisch.
 
-**Ausschnitt ändern:** In `assets/css/style.css`, Abschnitt 12, steht
-`object-position: center`. Bei einer quadratischen Vorlage wird nur seitlich
-beschnitten; ein Hochformat-Foto lässt sich mit Werten wie `50% 25%` weiter
-nach oben rücken.
+Das Portrait wurde beim Einsetzen von 2,4 MB auf 182 kB gebracht. Bitte auch
+künftige Bilder vorher verkleinern – ein 2-MB-Bild bremst die Startseite auf
+dem Handy deutlich.
 
-`assets/img/og-image.png` ist davon unabhängig – das Vorschaubild für
-WhatsApp, Facebook & Co. (1200 × 630 px).
+**Ausschnitt ändern:** `assets/css/style.css`, Abschnitt 12,
+`object-position: center`. Kleinere Prozentwerte im zweiten Wert rücken den
+Ausschnitt nach oben, etwa `50% 25%`.
 
 ### 5.4 Formulare scharf schalten
 
@@ -318,22 +314,18 @@ nicht mehr geladen – sie können gelöscht werden, sobald diese Variante bleib
 
 ## 9. Inhaltliche Hinweise
 
-- Preise (Trage-Check 30 €, Basisberatung 70 €/Std., Folgeberatung 30 €/Std.,
-  je weitere 15 Minuten 10 €) stammen aus der Vorlage.
-- **Die Website ist auf ein reines Hausbesuch-Modell ausgerichtet:** Es gibt
-  keine Praxisräume, Joanna kommt zu den Familien nach Hause, Einzugsgebiet
-  Raum Stuttgart, Anfahrt 0,60 € pro Kilometer ab Stuttgart. Diese Angabe steht
-  auf Startseite, Preisseite, in der Terminstrecke, in den Fragen und im Fuß
-  jeder Seite – beim Ändern also überall anpassen.
+- **Preise:** Trage-Check 25 € pauschal, Basisberatung 65 €/Std., Folgeberatung
+  30 €/Std., jede *angefangene* weitere Viertelstunde 10 €.
+- **Einzugsgebiet:** Stuttgart und Ostfildern, dort ohne Anfahrtskosten. Darüber
+  hinaus nach Absprache – ein Kilometersatz ist bewusst nicht mehr genannt.
+- **Kaution:** entspricht dem Originalpreis der ausgeliehenen Trage.
+- **Begleitung:** eine erwachsene Begleitperson. <span>Achtung: im Feedback war
+  einmal von einer, einmal von zwei Personen die Rede – aktuell steht überall
+  „eine erwachsene Begleitperson“.</span>
+- Die Texte vermeiden bewusst Heilversprechen. Formulierungen wie „gilt als
+  hüftfreundlich“ statt „ist gesund“ sind mit Blick auf das
+  Heilmittelwerbegesetz gewählt.
 - Im Impressum steht weiterhin eine ladungsfähige Anschrift. Die ist gesetzlich
   vorgeschrieben, auch wenn dort nicht beraten wird.
-- Die Texte sind bewusst sachlich und vermeiden Heilversprechen. Formulierungen
-  wie „gilt als hüftfreundlich“ statt „ist gesund“ sind mit Blick auf das
-  Heilmittelwerbegesetz gewählt; bitte beim Umformulieren darauf achten.
-- An drei Stellen steht ausdrücklich, dass die Trageberatung keine medizinische
-  Behandlung ist (`trageberatung.html`, `faq.html`, `impressum.html`). Das
-  schafft Vertrauen und grenzt sauber ab.
-- Die Angaben in der Systemvergleichstabelle (`trageberatung.html`) sind
-  Richtwerte. Bitte fachlich gegenlesen und bei Bedarf an die eigene Praxis
-  anpassen.
-- Alle Texte duzen die Leserin, wie in der Vorlage.
+- Entfernt wurden die Seiten `trageberatung.html` und `faq.html`. Der Rahmen-Block
+  von der Trageberatungsseite steht jetzt auf der Startseite.
