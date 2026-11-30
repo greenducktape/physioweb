@@ -23,18 +23,15 @@ die DSGVO-Situation erheblich und macht die Seite sehr schnell.
 - [x] **Pflichtangaben** (Adresse, Telefon, USt., Zahlung, Storno) sind ausgefüllt.
 - [ ] **AGB und Widerrufsbelehrung** prüfen lassen (Vorlagen, keine
       Rechtsberatung).
-- [ ] **Cal.com:** Pflicht-Ankreuzfeld „Ich stimme zu, dass die Beratung vor Ablauf
-      der Widerrufsfrist beginnt, und weiß, dass ich mein Widerrufsrecht bei
-      vollständiger Erbringung verliere. Es gelten die AGB.“ unter *Booking
-      questions* jeder Terminart; dazu Pflichtfelder Adresse und Alter des
-      Kindes. Auftragsverarbeitungsvertrag mit Cal.com abschließen.
+- [ ] **Formular aktivieren:** einmal eine Testanfrage über „Termin buchen“
+      senden und den Aktivierungslink von FormSubmit bestätigen (Abschnitt 4).
 - [ ] **Cal.com-API-Schlüssel widerrufen**, falls noch nicht geschehen.
 
 **Kann nach dem Livegang folgen**
 
 - [ ] Bild für die Startseite (`assets/img/hero.jpg`)
 - [ ] neues Logo
-- [ ] drei eigene Terminarten bei Cal.com statt `30min`
+- [ ] Cal.com wieder einbinden, sobald der AV-Vertrag geklärt ist
 - [ ] Google Unternehmensprofil und Search Console (Abschnitt 7)
 
 **Hinweis zur Pflege:** Die Seiten werden direkt im HTML bearbeitet. Kopf- und
@@ -97,7 +94,7 @@ Alle Farben und Abstände stehen als Variablen oben in `assets/css/style.css`
 | Datei | Inhalt | Haupt-Keyword |
 |---|---|---|
 | `index.html` | Hero, Kurzprofil, drei Formate, Rahmen, Ablauf | Trageberatung Stuttgart Ostfildern |
-| `termin.html` | Terminbuchung über Cal.com (mit Einwilligung) | Termin Trageberatung |
+| `termin.html` | Terminanfrage per Formular | Termin Trageberatung |
 | `preise.html` | Drei Preistafeln, Hinweise, Entscheidungshilfe | Trageberatung Preise |
 | `ueber-mich.html` | Persönliches Profil mit Foto, Qualifikation, Fortbildungen | Physiotherapeutin Stuttgart |
 | `kontakt.html` | Formular, Erreichbarkeit, Einzugsgebiet | Kontakt Trageberatung |
@@ -120,97 +117,25 @@ Manifest aber nicht aufgelöst.
 
 ---
 
-## 4. Terminstrecke anpassen
+## 4. Terminanfrage und Kontakt
 
-Die Buchung läuft in fünf Schritten (Leistung, Adresse, Wunschtermin, Kontakt,
-Übersicht). Die wählbaren Zeiten stehen oben in `assets/js/main.js`:
+Termin- und Kontaktformular schicken die Angaben über **FormSubmit**
+(`formsubmit.co`, ohne Konto) als E-Mail an `joanna@lizardo-trageberatung.com`.
+Die Adresse steht oben in `assets/js/main.js` (`EMPFAENGER`).
 
-```js
-var TERMINE = {
-  zeiten: {
-    1: ['09:00', '11:00', '14:00', '16:00'],   // 1 = Montag
-    ...
-    6: ['10:00', '12:00']                       // 6 = Samstag
-  },
-  vorlaufTage: 2,      // frühester wählbarer Termin ab heute
-  horizontTage: 84,    // wie weit im Voraus gebucht werden kann
-  empfaenger: 'joanna@lizardo-trageberatung.com'
-};
-```
+**Einmalig aktivieren:** Nach dem ersten echten Absenden schickt FormSubmit eine
+Aktivierungs-Mail an diese Adresse. Link anklicken – ab dann kommt jede Anfrage
+an. Voraussetzung: Das Postfach bzw. die Weiterleitung existiert.
 
-Ein Wochentag ohne Eintrag ist automatisch nicht wählbar (aktuell Sonntag).
-Von den Preiskarten führt ein Link mit Vorauswahl, z. B.
-`termin.html?leistung=Trage-Check`.
+Klappt das Senden nicht, zeigt die Seite E-Mail-Adresse und Telefonnummer an.
 
-### 4.1 Cal.com – Anbindung an den Google-Kalender
+### 4.1 Cal.com (pausiert)
 
-**Die Anbindung ist aktiv.** Buchungsadresse:
-`cal.com/joanna-lizardo-trageberatung`
-
-Auf der Seite „Termin buchen“ erscheint der Cal.com-Kalender; die frühere
-eigene Terminstrecke ist dadurch abgeschaltet (der Code bleibt als Rückfalllösung
-liegen und wird wieder aktiv, sobald `benutzer` in `assets/js/main.js` leer ist).
-
-**Noch offen: eigene Terminarten**
-
-Bei Cal.com existiert bisher nur der Standardtermin `30min`. Deshalb führen
-aktuell alle drei Leistungen dorthin. Sinnvoll wären drei eigene Terminarten:
-
-| Terminart | Kurzname | Dauer |
-|---|---|---|
-| Basisberatung | `basisberatung` | 60 Min. |
-| Trage-Check | `trage-check` | 30 Min. |
-| Folgeberatung | `folgeberatung` | 60 Min. |
-
-Anlegen unter *Event Types*, danach in `assets/js/main.js` im Block `CAL` die
-Kurznamen eintragen:
-
-```js
-terminarten: {
-  'Basisberatung': 'basisberatung',
-  'Trage-Check':   'trage-check',
-  'Folgeberatung': 'folgeberatung'
-},
-standard: 'basisberatung'
-```
-
-Damit wählt der Link von den Preistafeln (`termin.html?leistung=Trage-Check`)
-automatisch die passende Terminart vor.
-
-**Ebenfalls empfohlen:** bei jeder Terminart unter *Advanced → Booking questions*
-zwei Pflichtfelder ergänzen – **Adresse des Beratungsortes** (wegen der Anfahrt)
-und **Alter des Kindes / SSW**. Ohne diese Felder fehlen Joanna genau die
-Angaben, die die frühere Strecke abgefragt hat.
-
-**Verfügbarkeiten pflegen**
-
-Unter *Availability* bei Cal.com. Ist der Google-Kalender verbunden
-(*Settings → Calendars*), verschwinden belegte Zeiten automatisch aus der
-Buchung, und bestätigte Termine landen direkt im Google-Kalender. Ab dann
-pflegt Joanna nur noch ihren gewohnten Kalender.
-
-**Wie die Einwilligung gelöst ist**
-
-Der Kalender lädt nicht von selbst. Besucherinnen sehen zuerst einen Hinweis mit
-der Schaltfläche „Kalender laden“; erst der Klick lädt das Skript von
-`app.cal.com`. Vorher geht keine einzige Anfrage nach außen – mit
-mitgeschnittenem Netzwerkverkehr geprüft. Dadurch bleibt die Seite im
-Auslieferungszustand frei von externen Diensten, die Einwilligung nach
-Art. 6 Abs. 1 lit. a DSGVO ist sauber eingeholt, und ein Cookie-Banner wird
-nicht nötig.
-
-Abschnitt 5a der Datenschutzerklärung beschreibt das bereits. Dort sind noch
-zwei Stellen gelb markiert: Auftragsverarbeitungsvertrag mit Cal.com bestätigen
-und Serverstandort ergänzen (EU-Hosting ist bei Cal.com wählbar).
-
-**Kein API-Schlüssel**
-
-Für die Einbettung wird **kein** Cal.com-API-Schlüssel gebraucht, und es darf
-auch keiner in dieses Repository. Alle Dateien hier sind öffentlich lesbar; ein
-`cal_live_`-Schlüssel gewährt vollen Zugriff auf das Cal.com-Konto. Schlüssel
-sind nur für serverseitige Automatisierung gedacht. Ist versehentlich einer
-öffentlich geworden, sofort unter *Settings → Developer → API keys* widerrufen
-und neu erzeugen.
+Die Cal.com-Einbettung ist entfernt, bis der Auftragsverarbeitungsvertrag und
+der Serverstandort geklärt sind (Anfrage an support@cal.com). Der frühere Code
+liegt in der Git-Historie (Commit `a2399ca`, Konto
+`cal.com/joanna-lizardo-trageberatung`). Für die Einbettung wird **kein**
+API-Schlüssel gebraucht – nie einen in dieses Repository schreiben.
 
 ## 5. Vor dem Livegang – Checkliste
 

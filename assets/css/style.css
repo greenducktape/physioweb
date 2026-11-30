@@ -524,6 +524,7 @@ table.matrix tbody tr:hover { background: var(--surface-2); }
 
 /* 6.15 Formulare */
 .form { display: grid; gap: var(--s3); }
+.form--narrow { max-width: 760px; }
 .form__row { display: grid; gap: var(--s3); }
 @media (min-width: 900px) { .form__row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .field { display: grid; gap: var(--s1); }

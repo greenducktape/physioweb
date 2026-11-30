@@ -79,7 +79,7 @@
         </nav>
         <p class="label"><span class="label__num">05</span><span>Termin</span></p>
         <h1>Termin buchen</h1>
-        <p>Wähle einen freien Termin aus.</p>
+        <p>Schick mir deinen Wunschtermin – ich bestätige ihn persönlich.</p>
       </div>
     </div>
   </section>
@@ -87,160 +87,83 @@
   <section class="section">
     <div class="wrap">
 
-      <!-- Cal.com: wird nur sichtbar, wenn in main.js ein Benutzername gesetzt ist. -->
-      <div id="cal-bereich" hidden="">
-        <div class="cal-frame" aria-label="Terminkalender"></div>
-        <p class="form__note mt-s">
-          Die Buchung läuft über Cal.com. Lieber ohne? Schreib mir an
-          <a href="mailto:joanna@lizardo-trageberatung.com">joanna@lizardo-trageberatung.com</a> –
-          mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.
+      <form class="form form--narrow" data-form="termin" data-subject="Terminanfrage Trageberatung" novalidate="">
+        <p class="form__note">Pflichtfelder sind mit <span class="required">*</span> gekennzeichnet.</p>
+
+        <p class="field">
+          <label for="f-leistung">Leistung <span class="required">*</span></label>
+          <select id="f-leistung" name="leistung" required="">
+            <option value="Basisberatung (65 €)">Basisberatung – 65 €</option>
+            <option value="Trage-Check (25 €)">Trage-Check – 25 €</option>
+            <option value="Folgeberatung (30 €)">Folgeberatung – 30 €</option>
+            <option value="Noch unklar">Noch unklar – ich berate dich</option>
+          </select>
         </p>
-      </div>
+        <p class="field">
+          <label for="f-wunsch">Wunschtermin <span class="required">*</span></label>
+          <input type="text" id="f-wunsch" name="wunschtermin" required="" placeholder="z. B. Di oder Do vormittags, ab 15. Januar">
+        </p>
 
-      <div class="wizard" id="terminstrecke">
-        <ul class="wizard__bar" aria-hidden="true"></ul>
-        <p class="wizard__count" role="status" aria-live="polite"></p>
-
-        <!-- Schritt 1 -->
-        <section class="wizard__step" data-require="leistung" aria-label="Leistung">
-          <h2>Was brauchst du?</h2>
-          <p class="wizard__hint">Wenn du unsicher bist, wähle das Letzte – ich melde mich dazu.</p>
-          <div class="choices">
-            <button class="choice" type="button" data-group="leistung" data-value="Basisberatung (70 € / Stunde)" aria-pressed="false">
-              <span class="choice__head"><span class="choice__key" aria-hidden="true">A</span> <strong>Basisberatung</strong></span>
-              <span>70 € / Stunde · sechs Tragesysteme zum Testen</span>
-            </button>
-            <button class="choice" type="button" data-group="leistung" data-value="Trage-Check (30 € pauschal)" aria-pressed="false">
-              <span class="choice__head"><span class="choice__key" aria-hidden="true">B</span> <strong>Trage-Check</strong></span>
-              <span>30 € pauschal · wir haben schon eine Trage</span>
-            </button>
-            <button class="choice" type="button" data-group="leistung" data-value="Folgeberatung (30 € / Stunde)" aria-pressed="false">
-              <span class="choice__head"><span class="choice__key" aria-hidden="true">C</span> <strong>Folgeberatung</strong></span>
-              <span>30 € / Stunde · wir kennen uns bereits</span>
-            </button>
-            <button class="choice" type="button" data-group="leistung" data-value="Noch unklar" aria-pressed="false">
-              <span class="choice__head"><span class="choice__key" aria-hidden="true">D</span> <strong>Noch unklar</strong></span>
-              <span>Ich schlage dir das passende Format vor</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- Schritt 2 -->
-        <section class="wizard__step" aria-label="Adresse">
-          <h2>Wohin komme ich?</h2>
-          <p class="wizard__hint">
-            Ich berate bei euch zu Hause. Die Anfahrt kostet 0,60 € pro Kilometer ab Stuttgart –
-            den Betrag nenne ich dir mit der Bestätigung.
+        <p class="field">
+          <label for="f-strasse">Straße und Hausnummer <span class="required">*</span></label>
+          <input type="text" id="f-strasse" name="strasse" autocomplete="street-address" required="">
+        </p>
+        <div class="form__row form__row--2">
+          <p class="field">
+            <label for="f-plz">PLZ <span class="required">*</span></label>
+            <input type="text" id="f-plz" name="plz" inputmode="numeric" autocomplete="postal-code" required="">
           </p>
-          <div class="form">
-            <p class="field">
-              <label for="f-strasse">Straße und Hausnummer <span class="required">*</span></label>
-              <input type="text" id="f-strasse" name="strasse" autocomplete="street-address" required="">
-            </p>
-            <div class="form__row form__row--2">
-              <p class="field">
-                <label for="f-plz">PLZ <span class="required">*</span></label>
-                <input type="text" id="f-plz" name="plz" inputmode="numeric" autocomplete="postal-code" required="">
-              </p>
-              <p class="field">
-                <label for="f-ort">Ort <span class="required">*</span></label>
-                <input type="text" id="f-ort" name="ort" autocomplete="address-level2" required="">
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Schritt 3 -->
-        <section class="wizard__step" data-require="termin" aria-label="Wunschtermin">
-          <h2>Wann passt es euch?</h2>
-          <p class="wizard__hint">Wähle einen Tag und eine Uhrzeit. Beides ist ein Wunsch – ich bestätige ihn.</p>
-
-          <div class="booking">
-            <div class="cal" id="kalender">
-              <div class="cal__head">
-                <button class="cal__nav" type="button" data-cal-prev aria-label="Voriger Monat">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-                </button>
-                <span class="cal__month" aria-live="polite"></span>
-                <button class="cal__nav" type="button" data-cal-next aria-label="Nächster Monat">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-                </button>
-              </div>
-              <div class="cal__weekdays" aria-hidden="true">
-                <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
-              </div>
-              <div class="cal__grid" role="group" aria-label="Tag auswählen"></div>
-              <p class="cal__legend">Ab übermorgen, Montag bis Samstag.</p>
-            </div>
-
-            <div>
-              <p class="wizard__count">Uhrzeit</p>
-              <ul class="slots" id="zeitfenster"></ul>
-              <p class="form__note mt-s" id="zeitfenster-hinweis"></p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Schritt 4 -->
-        <section class="wizard__step" aria-label="Kontaktdaten">
-          <h2>Wie erreiche ich dich?</h2>
-          <p class="wizard__hint">Damit ich den Termin bestätigen kann.</p>
-          <div class="form">
-            <div class="form__row form__row--2">
-              <p class="field">
-                <label for="f-name">Name <span class="required">*</span></label>
-                <input type="text" id="f-name" name="name" autocomplete="name" required="">
-              </p>
-              <p class="field">
-                <label for="f-email">E-Mail <span class="required">*</span></label>
-                <input type="email" id="f-email" name="email" autocomplete="email" required="">
-              </p>
-            </div>
-            <div class="form__row form__row--2">
-              <p class="field">
-                <label for="f-tel">Telefon <span class="hint">optional</span></label>
-                <input type="tel" id="f-tel" name="telefon" autocomplete="tel">
-              </p>
-              <p class="field">
-                <label for="f-alter">Alter des Kindes / SSW <span class="hint">optional</span></label>
-                <input type="text" id="f-alter" name="alter" placeholder="z. B. 4 Monate">
-              </p>
-            </div>
-            <p class="field">
-              <label for="f-nachricht">Noch etwas? <span class="hint">optional</span></label>
-              <textarea id="f-nachricht" name="nachricht" placeholder="Habt ihr schon eine Trage? Gibt es etwas, das ich vorher wissen sollte?"></textarea>
-            </p>
-          </div>
-        </section>
-
-        <!-- Schritt 5 -->
-        <section class="wizard__step" aria-label="Übersicht">
-          <h2>Passt das so?</h2>
-          <p class="wizard__hint">Prüfe die Angaben und sende die Anfrage ab.</p>
-          <dl class="summary" data-uebersicht></dl>
-          <p class="checkbox mt-l">
-            <input type="checkbox" id="f-datenschutz" name="datenschutz" required="">
-            <label for="f-datenschutz">
-              Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin
-              mit der Verarbeitung meiner Angaben einverstanden. <span class="required">*</span>
-            </label>
+          <p class="field">
+            <label for="f-ort">Ort <span class="required">*</span></label>
+            <input type="text" id="f-ort" name="ort" autocomplete="address-level2" required="">
           </p>
-        </section>
-
-        <p class="form__note" data-fehler role="alert" hidden=""></p>
-
-        <div class="wizard__nav">
-          <button class="btn btn--ghost" type="button" data-back hidden="">Zurück</button>
-          <button class="btn" type="button" data-next>Weiter <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <button class="btn btn--clay" type="button" data-send hidden="">Anfrage senden <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
 
-        <p class="form__note mt-s" data-status role="status" aria-live="polite" hidden=""></p>
-        <p class="form__note mt-s">
-          Der Termin ist ein Wunschtermin. Verbindlich wird er mit meiner Bestätigung –
+        <div class="form__row form__row--2">
+          <p class="field">
+            <label for="f-name">Name <span class="required">*</span></label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required="">
+          </p>
+          <p class="field">
+            <label for="f-email">E-Mail <span class="required">*</span></label>
+            <input type="email" id="f-email" name="email" autocomplete="email" required="">
+          </p>
+        </div>
+        <div class="form__row form__row--2">
+          <p class="field">
+            <label for="f-tel">Telefon <span class="hint">optional</span></label>
+            <input type="tel" id="f-tel" name="telefon" autocomplete="tel">
+          </p>
+          <p class="field">
+            <label for="f-alter">Alter des Kindes / SSW <span class="hint">optional</span></label>
+            <input type="text" id="f-alter" name="alter" placeholder="z. B. 4 Monate">
+          </p>
+        </div>
+        <p class="field">
+          <label for="f-nachricht">Noch etwas? <span class="hint">optional</span></label>
+          <textarea id="f-nachricht" name="nachricht" placeholder="Habt ihr schon eine Trage? Gibt es etwas, das ich vorher wissen sollte?"></textarea>
+        </p>
+
+        <p class="field visually-hidden" aria-hidden="true">
+          <label for="f-website">Bitte nicht ausfüllen</label>
+          <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+        </p>
+
+        <p class="checkbox">
+          <input type="checkbox" id="f-datenschutz" name="datenschutz" required="">
+          <label for="f-datenschutz">
+            Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> und die
+            <a href="agb.html">AGB</a> gelesen und bin einverstanden. <span class="required">*</span>
+          </label>
+        </p>
+
+        <p class="btn-row"><button class="btn" type="submit">Anfrage senden <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></p>
+        <p class="form__note" role="status" aria-live="polite" hidden=""></p>
+        <p class="form__note">
+          Der Termin ist ein Wunsch. Verbindlich wird er mit meiner Bestätigung –
           in der Regel innerhalb von zwei Werktagen.
         </p>
-      </div>
+      </form>
     </div>
   </section>
 
