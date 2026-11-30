@@ -953,14 +953,5 @@ table.matrix tbody tr:hover { background: var(--surface-2); }
 .summary dd { margin: 0; font-size: var(--fs-ui); }
 
 /* 15 · Einwilligung vor externen Inhalten ---------------------------------- */
-.consent {
-  border: 2px solid var(--text);
-  background: var(--surface);
-  padding: var(--s4);
-  display: grid; gap: var(--s3); justify-items: start;
-}
-.consent h2 { margin: 0; }
-.consent p { color: var(--text-muted); max-width: 60ch; }
-.consent__meta { font-size: var(--fs-ui); }
 .cal-frame { min-height: 640px; }
 .cal-frame:empty { display: none; }

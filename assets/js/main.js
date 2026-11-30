@@ -98,7 +98,7 @@
       '&body=' + encodeURIComponent(zeilen.join('\n'));
   }
 
-  /* --- Cal.com: Einwilligung einholen, dann Kalender laden --------------- */
+  /* --- Cal.com: Kalender direkt laden (helles Design) ------------------- */
   var calBereich = document.getElementById('cal-bereich');
 
   if (calBereich && CAL.benutzer) {
@@ -106,41 +106,35 @@
     if (eigeneStrecke) { eigeneStrecke.hidden = true; }
     calBereich.hidden = false;
 
-    var knopf = calBereich.querySelector('[data-consent-load]');
-    var rahmen = calBereich.querySelector('.cal-frame');
-    var box = calBereich.querySelector('.consent');
+    /* Offizielles Cal.com-Einbettungsskript */
+    (function (C, A, L) {
+      var d = C.document;
+      C.Cal = C.Cal || function () {
+        var cal = C.Cal, ar = arguments;
+        if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; }
+        if (ar[0] === L) {
+          var api = function () { api.q.push(arguments); };
+          api.q = []; C.Cal.ns[ar[1]] = api; cal.q.push(ar); return;
+        }
+        cal.q.push(ar);
+      };
+    })(window, 'https://app.cal.com/embed/embed.js', 'init');
 
-    knopf.addEventListener('click', function () {
-      knopf.disabled = true;
-      knopf.textContent = 'Kalender wird geladen …';
+    var wunsch = new URLSearchParams(window.location.search).get('leistung') || '';
+    var slug = CAL.terminarten[wunsch] || CAL.standard;
 
-      /* Offizielles Cal.com-Einbettungsskript, erst nach dem Klick */
-      (function (C, A, L) {
-        var d = C.document;
-        C.Cal = C.Cal || function () {
-          var cal = C.Cal, ar = arguments;
-          if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; }
-          if (ar[0] === L) {
-            var api = function () { api.q.push(arguments); };
-            api.q = []; C.Cal.ns[ar[1]] = api; cal.q.push(ar); return;
-          }
-          cal.q.push(ar);
-        };
-      })(window, 'https://app.cal.com/embed/embed.js', 'init');
-
-      var wunsch = new URLSearchParams(window.location.search).get('leistung') || '';
-      var slug = CAL.terminarten[wunsch] || CAL.standard;
-
-      window.Cal('init', { origin: 'https://cal.com' });
-      window.Cal('inline', {
-        elementOrSelector: '.cal-frame',
-        calLink: CAL.benutzer + '/' + slug,
-        layout: 'month_view'
-      });
-      window.Cal('ui', { hideEventTypeDetails: false, layout: 'month_view' });
-
-      box.hidden = true;
-      rahmen.setAttribute('aria-label', 'Terminkalender');
+    window.Cal('init', { origin: 'https://cal.com' });
+    window.Cal('inline', {
+      elementOrSelector: '.cal-frame',
+      calLink: CAL.benutzer + '/' + slug,
+      layout: 'month_view',
+      config: { theme: 'light' }
+    });
+    window.Cal('ui', {
+      theme: 'light',
+      cssVarsPerTheme: { light: { 'cal-brand': '#a370fc' } },
+      hideEventTypeDetails: false,
+      layout: 'month_view'
     });
   }
 
