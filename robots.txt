@@ -5,5 +5,6 @@ Disallow: /impressum.html
 Disallow: /datenschutz.html
 Disallow: /agb.html
 Disallow: /widerruf.html
+Disallow: /danke.html
 
 Sitemap: https://lizardo-trageberatung.com/sitemap.xml

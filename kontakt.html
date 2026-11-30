@@ -30,8 +30,8 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1c2820">
 
-<link rel="stylesheet" href="assets/css/style.css?v=20261130b">
-<script src="assets/js/main.js?v=20261130b" defer></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261130c">
+<script src="assets/js/main.js?v=20261130c" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,11 +93,15 @@
         <h2>Nachricht senden</h2>
         <p class="form__note mt-s">Pflichtfelder sind mit <span class="required">*</span> gekennzeichnet.</p>
 
-        <form class="form mt-s" data-form="kontakt" data-subject="Anfrage Trageberatung" novalidate="">
+        <form class="form mt-s" data-form action="https://formsubmit.co/joanna@lizardo-trageberatung.com" method="POST">
+          <input type="hidden" name="_subject" value="Anfrage Trageberatung">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://lizardo-trageberatung.com/danke.html">
           <div class="form__row form__row--2">
             <p class="field">
               <label for="f-name">Name <span class="required">*</span></label>
-              <input type="text" id="f-name" name="name" autocomplete="name" required="">
+              <input type="text" id="f-name" name="Name" autocomplete="name" required="">
             </p>
             <p class="field">
               <label for="f-email">E-Mail <span class="required">*</span></label>
@@ -107,11 +111,11 @@
           <div class="form__row form__row--2">
             <p class="field">
               <label for="f-tel">Telefon <span class="hint">optional</span></label>
-              <input type="tel" id="f-tel" name="telefon" autocomplete="tel">
+              <input type="tel" id="f-tel" name="Telefon" autocomplete="tel">
             </p>
             <p class="field">
               <label for="f-anliegen">Anliegen <span class="required">*</span></label>
-              <select id="f-anliegen" name="anliegen" required="">
+              <select id="f-anliegen" name="Anliegen" required="">
                 <option value="Allgemeine Frage">Allgemeine Frage</option>
                 <option value="Basisberatung">Basisberatung</option>
                 <option value="Trage-Check">Trage-Check</option>
@@ -122,20 +126,20 @@
           </div>
           <p class="field">
             <label for="f-alter">Alter des Kindes / SSW <span class="hint">optional</span></label>
-            <input type="text" id="f-alter" name="alter" placeholder="z. B. 4 Monate oder 32. SSW">
+            <input type="text" id="f-alter" name="Alter des Kindes / SSW" placeholder="z. B. 4 Monate oder 32. SSW">
           </p>
           <p class="field">
             <label for="f-nachricht">Nachricht <span class="required">*</span></label>
-            <textarea id="f-nachricht" name="nachricht" required="" placeholder="Worum geht es? Habt ihr schon eine Trage?"></textarea>
+            <textarea id="f-nachricht" name="Nachricht" required="" placeholder="Worum geht es? Habt ihr schon eine Trage?"></textarea>
           </p>
 
           <p class="field visually-hidden" aria-hidden="true">
             <label for="f-website">Bitte nicht ausfüllen</label>
-            <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+            <input type="text" id="f-website" name="_honey" tabindex="-1" autocomplete="off">
           </p>
 
           <p class="checkbox">
-            <input type="checkbox" id="f-datenschutz" name="datenschutz" required="">
+            <input type="checkbox" id="f-datenschutz" name="Einwilligung Datenschutz/AGB" required="">
             <label for="f-datenschutz">
               Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin
               mit der Verarbeitung meiner Angaben einverstanden. <span class="required">*</span>

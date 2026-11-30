@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Termin buchen – Trageberatung Stuttgart | Joanna Lizardo</title>
-<meta name="description" content="Termin für die Trageberatung in Stuttgart und Ostfildern online buchen. Freie Zeiten direkt im Kalender wählen, Bestätigung innerhalb von zwei Werktagen.">
+<meta name="description" content="Termin für die Trageberatung in Stuttgart und Ostfildern online buchen. Wunschtermin per Formular anfragen, Bestätigung innerhalb von zwei Werktagen.">
 <link rel="canonical" href="https://lizardo-trageberatung.com/termin.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Joanna Lizardo">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Joanna Lizardo – Trageberatung Stuttgart">
 <meta property="og:title" content="Termin buchen – Trageberatung Stuttgart &amp; Ostfildern">
-<meta property="og:description" content="Freie Zeiten direkt im Kalender wählen. Ich komme zu euch nach Hause.">
+<meta property="og:description" content="Wunschtermin per Formular anfragen. Ich komme zu euch nach Hause.">
 <meta property="og:url" content="https://lizardo-trageberatung.com/termin.html">
 <meta property="og:image" content="https://lizardo-trageberatung.com/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -30,8 +30,8 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1c2820">
 
-<link rel="stylesheet" href="assets/css/style.css?v=20261130b">
-<script src="assets/js/main.js?v=20261130b" defer></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261130c">
+<script src="assets/js/main.js?v=20261130c" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,12 +87,16 @@
   <section class="section">
     <div class="wrap">
 
-      <form class="form form--narrow" data-form="termin" data-subject="Terminanfrage Trageberatung" novalidate="">
+      <form class="form form--narrow" data-form action="https://formsubmit.co/joanna@lizardo-trageberatung.com" method="POST">
+          <input type="hidden" name="_subject" value="Terminanfrage Trageberatung">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://lizardo-trageberatung.com/danke.html">
         <p class="form__note">Pflichtfelder sind mit <span class="required">*</span> gekennzeichnet.</p>
 
         <p class="field">
           <label for="f-leistung">Leistung <span class="required">*</span></label>
-          <select id="f-leistung" name="leistung" required="">
+          <select id="f-leistung" name="Leistung" required="">
             <option value="Basisberatung (65 €)">Basisberatung – 65 €</option>
             <option value="Trage-Check (25 €)">Trage-Check – 25 €</option>
             <option value="Folgeberatung (30 €)">Folgeberatung – 30 €</option>
@@ -101,28 +105,28 @@
         </p>
         <p class="field">
           <label for="f-wunsch">Wunschtermin <span class="required">*</span></label>
-          <input type="text" id="f-wunsch" name="wunschtermin" required="" placeholder="z. B. Di oder Do vormittags, ab 15. Januar">
+          <input type="text" id="f-wunsch" name="Wunschtermin" required="" placeholder="z. B. Di oder Do vormittags, ab 15. Januar">
         </p>
 
         <p class="field">
           <label for="f-strasse">Straße und Hausnummer <span class="required">*</span></label>
-          <input type="text" id="f-strasse" name="strasse" autocomplete="street-address" required="">
+          <input type="text" id="f-strasse" name="Straße" autocomplete="street-address" required="">
         </p>
         <div class="form__row form__row--2">
           <p class="field">
             <label for="f-plz">PLZ <span class="required">*</span></label>
-            <input type="text" id="f-plz" name="plz" inputmode="numeric" autocomplete="postal-code" required="">
+            <input type="text" id="f-plz" name="PLZ" inputmode="numeric" autocomplete="postal-code" required="">
           </p>
           <p class="field">
             <label for="f-ort">Ort <span class="required">*</span></label>
-            <input type="text" id="f-ort" name="ort" autocomplete="address-level2" required="">
+            <input type="text" id="f-ort" name="Ort" autocomplete="address-level2" required="">
           </p>
         </div>
 
         <div class="form__row form__row--2">
           <p class="field">
             <label for="f-name">Name <span class="required">*</span></label>
-            <input type="text" id="f-name" name="name" autocomplete="name" required="">
+            <input type="text" id="f-name" name="Name" autocomplete="name" required="">
           </p>
           <p class="field">
             <label for="f-email">E-Mail <span class="required">*</span></label>
@@ -132,25 +136,25 @@
         <div class="form__row form__row--2">
           <p class="field">
             <label for="f-tel">Telefon <span class="hint">optional</span></label>
-            <input type="tel" id="f-tel" name="telefon" autocomplete="tel">
+            <input type="tel" id="f-tel" name="Telefon" autocomplete="tel">
           </p>
           <p class="field">
             <label for="f-alter">Alter des Kindes / SSW <span class="hint">optional</span></label>
-            <input type="text" id="f-alter" name="alter" placeholder="z. B. 4 Monate">
+            <input type="text" id="f-alter" name="Alter des Kindes / SSW" placeholder="z. B. 4 Monate">
           </p>
         </div>
         <p class="field">
           <label for="f-nachricht">Noch etwas? <span class="hint">optional</span></label>
-          <textarea id="f-nachricht" name="nachricht" placeholder="Habt ihr schon eine Trage? Gibt es etwas, das ich vorher wissen sollte?"></textarea>
+          <textarea id="f-nachricht" name="Nachricht" placeholder="Habt ihr schon eine Trage? Gibt es etwas, das ich vorher wissen sollte?"></textarea>
         </p>
 
         <p class="field visually-hidden" aria-hidden="true">
           <label for="f-website">Bitte nicht ausfüllen</label>
-          <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+          <input type="text" id="f-website" name="_honey" tabindex="-1" autocomplete="off">
         </p>
 
         <p class="checkbox">
-          <input type="checkbox" id="f-datenschutz" name="datenschutz" required="">
+          <input type="checkbox" id="f-datenschutz" name="Einwilligung Datenschutz/AGB" required="">
           <label for="f-datenschutz">
             Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> und die
             <a href="agb.html">AGB</a> gelesen und bin einverstanden. <span class="required">*</span>
