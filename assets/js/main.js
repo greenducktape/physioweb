@@ -96,7 +96,9 @@
         if (String(antwort.success) !== 'true') { throw new Error(antwort.message || 'Fehler'); }
         form.reset();
         melde('Danke! Deine Anfrage ist angekommen. Ich melde mich innerhalb von zwei Werktagen.');
-      }).catch(function () {
+      }).catch(function (err) {
+        var grund = err && err.name === 'AbortError' ? 'Zeitüberschreitung' : (err && err.message) || 'unbekannt';
+        if (window.console) { console.warn('Formular-Versand fehlgeschlagen:', grund); }
         if (st) {
           st.hidden = false;
           st.innerHTML = '';
@@ -106,6 +108,12 @@
           a.textContent = 'Anfrage per E-Mail senden';
           st.appendChild(a);
           st.appendChild(document.createTextNode(' (deine Angaben sind schon eingetragen) oder ruf an: 0157 30666158.'));
+          var info = document.createElement('small');
+          info.style.display = 'block';
+          info.style.marginTop = '8px';
+          info.style.opacity = '0.6';
+          info.textContent = 'Technischer Hinweis: ' + grund;
+          st.appendChild(info);
         }
       }).then(function () { clearTimeout(uhr); knopf.disabled = false; });
     });
