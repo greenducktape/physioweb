@@ -11,13 +11,14 @@ die DSGVO-Situation erheblich und macht die Seite sehr schnell.
 
 **Pflicht vor dem Livegang**
 
-- [ ] **Domain kaufen:** `joanna-lizardo.de` ist (Stand 30.11.2026) noch frei.
-      Bei einem deutschen Anbieter registrieren (z. B. INWX, IONOS, Strato –
-      wenige Euro im Jahr), dann in Vercel unter *Project → Settings → Domains*
-      `www.joanna-lizardo.de` und `joanna-lizardo.de` hinzufügen und die
-      angezeigten DNS-Einträge beim Anbieter setzen. Alle SEO-Angaben zeigen
-      bereits auf diese Domain.
-- [ ] **E-Mail-Adresse** `hallo@joanna-lizardo.de` beim Domainanbieter anlegen –
+- [x] **Domain gekauft:** `lizardo-trageberatung.com` (DNS bei Cloudflare).
+- [ ] **Domain verbinden:** In Vercel unter *Project → Settings → Domains*
+      `lizardo-trageberatung.com` und `www.lizardo-trageberatung.com`
+      (Weiterleitung auf die Hauptdomain) hinzufügen. In Cloudflare unter
+      *DNS → Records* setzen, jeweils **Proxy aus (graue Wolke, „DNS only“)**:
+      `A  @  76.76.21.21` und `CNAME  www  cname.vercel-dns.com`.
+      Zeigt Vercel andere Werte an, gelten die von Vercel.
+- [ ] **E-Mail-Adresse** `hallo@lizardo-trageberatung.com` beim Domainanbieter anlegen –
       sie steht überall auf der Seite und in `assets/js/main.js`.
 - [ ] **Alle gelb markierten Stellen füllen** (`grep -rn 'class="todo"' *.html`):
       Anschrift, Telefon, Umsatzsteuer-Status, Aufsichtsbehörde, Hoster
@@ -136,7 +137,7 @@ var TERMINE = {
   },
   vorlaufTage: 2,      // frühester wählbarer Termin ab heute
   horizontTage: 84,    // wie weit im Voraus gebucht werden kann
-  empfaenger: 'hallo@joanna-lizardo.de'
+  empfaenger: 'hallo@lizardo-trageberatung.com'
 };
 ```
 
@@ -224,7 +225,7 @@ Suchen mit: `grep -rn 'class="todo"' *.html`
 
 - [ ] **Straße und Hausnummer** – `kontakt.html`, `impressum.html`, `datenschutz.html`
 - [ ] **Telefonnummer** – Fußzeile aller Seiten, `termin.html`, `kontakt.html`, `impressum.html`, `datenschutz.html`
-- [ ] **E-Mail-Adresse** – aktuell überall `hallo@joanna-lizardo.de` (Platzhalter), auch in `assets/js/main.js`
+- [ ] **E-Mail-Adresse** – aktuell überall `hallo@lizardo-trageberatung.com` (Platzhalter), auch in `assets/js/main.js`
 - [ ] **Aufsichtsbehörde** für die Berufsbezeichnung – `impressum.html`
 - [ ] **Umsatzsteuer**: Kleinunternehmerregelung § 19 UStG *oder* USt-IdNr. – `impressum.html`, `preise.html`
 - [ ] **Hosting-Anbieter + AV-Vertrag** – `datenschutz.html`
@@ -239,11 +240,11 @@ Suchen mit: `grep -rn 'class="todo"' *.html`
 
 ### 5.2 Domain eintragen
 
-Überall ist `https://www.joanna-lizardo.de` hinterlegt (canonical, Open Graph,
+Überall ist `https://lizardo-trageberatung.com` hinterlegt (canonical, Open Graph,
 JSON-LD, `sitemap.xml`, `robots.txt`). Bei anderer Domain:
 
 ```bash
-grep -rl 'www.joanna-lizardo.de' . --include='*.html' --include='*.xml' --include='*.txt' \
+grep -rl 'lizardo-trageberatung.com' . --include='*.html' --include='*.xml' --include='*.txt' \
   | xargs sed -i 's|www\.joanna-lizardo\.de|neue-domain\.de|g'
 ```
 

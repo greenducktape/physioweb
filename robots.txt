@@ -6,4 +6,4 @@ Disallow: /datenschutz.html
 Disallow: /agb.html
 Disallow: /widerruf.html
 
-Sitemap: https://www.joanna-lizardo.de/sitemap.xml
+Sitemap: https://lizardo-trageberatung.com/sitemap.xml
