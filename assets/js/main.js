@@ -20,7 +20,7 @@
     },
     vorlaufTage: 2,
     horizontTage: 84,
-    empfaenger: 'hallo@lizardo-trageberatung.com'
+    empfaenger: 'joanna@lizardo-trageberatung.com'
   };
 
   /* =====================================================================

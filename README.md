@@ -18,7 +18,7 @@ die DSGVO-Situation erheblich und macht die Seite sehr schnell.
       *DNS → Records* setzen, jeweils **Proxy aus (graue Wolke, „DNS only“)**:
       `A  @  76.76.21.21` und `CNAME  www  cname.vercel-dns.com`.
       Zeigt Vercel andere Werte an, gelten die von Vercel.
-- [ ] **E-Mail-Adresse** `hallo@lizardo-trageberatung.com` beim Domainanbieter anlegen –
+- [ ] **E-Mail-Adresse** `joanna@lizardo-trageberatung.com` beim Domainanbieter anlegen –
       sie steht überall auf der Seite und in `assets/js/main.js`.
 - [ ] **Telefonnummer** eintragen (`grep -rn 'Telefonnummer ergänzen' *.html`) –
       alle anderen Pflichtangaben sind ausgefüllt.
@@ -135,7 +135,7 @@ var TERMINE = {
   },
   vorlaufTage: 2,      // frühester wählbarer Termin ab heute
   horizontTage: 84,    // wie weit im Voraus gebucht werden kann
-  empfaenger: 'hallo@lizardo-trageberatung.com'
+  empfaenger: 'joanna@lizardo-trageberatung.com'
 };
 ```
 
@@ -223,7 +223,7 @@ Suchen mit: `grep -rn 'class="todo"' *.html`
 
 - [ ] **Straße und Hausnummer** – `kontakt.html`, `impressum.html`, `datenschutz.html`
 - [ ] **Telefonnummer** – Fußzeile aller Seiten, `termin.html`, `kontakt.html`, `impressum.html`, `datenschutz.html`
-- [ ] **E-Mail-Adresse** – aktuell überall `hallo@lizardo-trageberatung.com` (Platzhalter), auch in `assets/js/main.js`
+- [ ] **E-Mail-Adresse** – aktuell überall `joanna@lizardo-trageberatung.com` (Platzhalter), auch in `assets/js/main.js`
 - [ ] **Aufsichtsbehörde** für die Berufsbezeichnung – `impressum.html`
 - [ ] **Umsatzsteuer**: Kleinunternehmerregelung § 19 UStG *oder* USt-IdNr. – `impressum.html`, `preise.html`
 - [ ] **Hosting-Anbieter + AV-Vertrag** – `datenschutz.html`
