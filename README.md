@@ -7,6 +7,41 @@ die DSGVO-Situation erheblich und macht die Seite sehr schnell.
 
 ---
 
+## 0. Go-Live-Checkliste
+
+**Pflicht vor dem Livegang**
+
+- [ ] **Domain kaufen:** `joanna-lizardo.de` ist (Stand 30.11.2026) noch frei.
+      Bei einem deutschen Anbieter registrieren (z. B. INWX, IONOS, Strato –
+      wenige Euro im Jahr), dann in Vercel unter *Project → Settings → Domains*
+      `www.joanna-lizardo.de` und `joanna-lizardo.de` hinzufügen und die
+      angezeigten DNS-Einträge beim Anbieter setzen. Alle SEO-Angaben zeigen
+      bereits auf diese Domain.
+- [ ] **E-Mail-Adresse** `hallo@joanna-lizardo.de` beim Domainanbieter anlegen –
+      sie steht überall auf der Seite und in `assets/js/main.js`.
+- [ ] **Alle gelb markierten Stellen füllen** (`grep -rn 'class="todo"' *.html`):
+      Anschrift, Telefon, Umsatzsteuer-Status, Aufsichtsbehörde, Hoster
+      (= Vercel Inc.), Stand-Datum, Zahlungsarten, Stornofrist, Leihdauer,
+      Institut und Jahr der Trageberatungs-Ausbildung.
+- [ ] **AGB und Widerrufsbelehrung** prüfen lassen (Vorlagen, keine
+      Rechtsberatung).
+- [ ] **Cal.com:** Pflicht-Ankreuzfeld „Ich stimme zu, dass die Beratung vor Ablauf
+      der Widerrufsfrist beginnt, und weiß, dass ich mein Widerrufsrecht bei
+      vollständiger Erbringung verliere. Es gelten die AGB.“ unter *Booking
+      questions* jeder Terminart; dazu Pflichtfelder Adresse und Alter des
+      Kindes. Auftragsverarbeitungsvertrag mit Cal.com abschließen.
+- [ ] **Cal.com-API-Schlüssel widerrufen**, falls noch nicht geschehen.
+
+**Kann nach dem Livegang folgen**
+
+- [ ] Bild für die Startseite (`assets/img/hero.jpg`)
+- [ ] neues Logo
+- [ ] drei eigene Terminarten bei Cal.com statt `30min`
+- [ ] Google Unternehmensprofil und Search Console (Abschnitt 7)
+
+**Hinweis zur Pflege:** Die Seiten werden direkt im HTML bearbeitet. Kopf- und
+Fußzeile stehen in jeder Datei; bei Änderungen dort bitte alle Seiten anpassen.
+
 ## 1. Designgrundlage
 
 Die Seite setzt das übergebene Canva-Design-System um: ein einziger Akzent
@@ -68,7 +103,7 @@ Alle Farben und Abstände stehen als Variablen oben in `assets/css/style.css`
 | `preise.html` | Drei Preistafeln, Hinweise, Entscheidungshilfe | Trageberatung Preise |
 | `ueber-mich.html` | Persönliches Profil mit Foto, Qualifikation, Fortbildungen | Physiotherapeutin Stuttgart |
 | `kontakt.html` | Formular, Erreichbarkeit, Einzugsgebiet | Kontakt Trageberatung |
-| `impressum.html` · `datenschutz.html` · `404.html` | Rechtstexte und Fehlerseite | – |
+| `impressum.html` · `datenschutz.html` · `agb.html` · `widerruf.html` · `404.html` | Rechtstexte und Fehlerseite | – |
 
 Weiter: `robots.txt`, `sitemap.xml`, `site.webmanifest`, `.nojekyll`,
 `assets/css/style.css`, `assets/js/main.js`, `assets/fonts/`, `assets/img/`.

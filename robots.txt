@@ -3,5 +3,7 @@ User-agent: *
 Allow: /
 Disallow: /impressum.html
 Disallow: /datenschutz.html
+Disallow: /agb.html
+Disallow: /widerruf.html
 
 Sitemap: https://www.joanna-lizardo.de/sitemap.xml
