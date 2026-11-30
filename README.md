@@ -23,8 +23,7 @@ die DSGVO-Situation erheblich und macht die Seite sehr schnell.
 - [x] **Pflichtangaben** (Adresse, Telefon, USt., Zahlung, Storno) sind ausgefüllt.
 - [ ] **AGB und Widerrufsbelehrung** prüfen lassen (Vorlagen, keine
       Rechtsberatung).
-- [ ] **Formular aktivieren:** einmal eine Testanfrage über „Termin buchen“
-      senden und den Aktivierungslink von FormSubmit bestätigen (Abschnitt 4).
+- [ ] **Formular testen:** eine Testanfrage über „Termin buchen“ senden.
 - [ ] **Cal.com-API-Schlüssel widerrufen**, falls noch nicht geschehen.
 
 **Kann nach dem Livegang folgen**
@@ -119,13 +118,10 @@ Manifest aber nicht aufgelöst.
 
 ## 4. Terminanfrage und Kontakt
 
-Termin- und Kontaktformular schicken die Angaben über **FormSubmit**
-(`formsubmit.co`, ohne Konto) als E-Mail an `joanna@lizardo-trageberatung.com`.
-Die Adresse steht oben in `assets/js/main.js` (`EMPFAENGER`).
-
-**Einmalig aktivieren:** Nach dem ersten echten Absenden schickt FormSubmit eine
-Aktivierungs-Mail an diese Adresse. Link anklicken – ab dann kommt jede Anfrage
-an. Voraussetzung: Das Postfach bzw. die Weiterleitung existiert.
+Termin- und Kontaktformular schicken die Angaben über **Web3Forms**
+(`web3forms.com`) als E-Mail an `joanna@lizardo-trageberatung.com`. Der
+öffentliche Access Key steht als verstecktes Feld `access_key` in
+`termin.html` und `kontakt.html`; er erlaubt nur Versand an diese Adresse.
 
 Klappt das Senden nicht, zeigt die Seite E-Mail-Adresse und Telefonnummer an.
 

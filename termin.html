@@ -30,8 +30,8 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#1c2820">
 
-<link rel="stylesheet" href="assets/css/style.css?v=20261130c">
-<script src="assets/js/main.js?v=20261130c" defer></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261130d">
+<script src="assets/js/main.js?v=20261130d" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,11 +87,12 @@
   <section class="section">
     <div class="wrap">
 
-      <form class="form form--narrow" data-form action="https://formsubmit.co/joanna@lizardo-trageberatung.com" method="POST">
-          <input type="hidden" name="_subject" value="Terminanfrage Trageberatung">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://lizardo-trageberatung.com/danke.html">
+      <form class="form form--narrow" data-form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="8d2f6448-4ea9-4482-8a0c-b780f54dfa6d">
+          <input type="hidden" name="subject" value="Terminanfrage Trageberatung">
+          <input type="hidden" name="from_name" value="Website lizardo-trageberatung.com">
+          <input type="hidden" name="redirect" value="https://lizardo-trageberatung.com/danke.html">
+          <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="form__note">Pflichtfelder sind mit <span class="required">*</span> gekennzeichnet.</p>
 
         <p class="field">
@@ -146,11 +147,6 @@
         <p class="field">
           <label for="f-nachricht">Noch etwas? <span class="hint">optional</span></label>
           <textarea id="f-nachricht" name="Nachricht" placeholder="Habt ihr schon eine Trage? Gibt es etwas, das ich vorher wissen sollte?"></textarea>
-        </p>
-
-        <p class="field visually-hidden" aria-hidden="true">
-          <label for="f-website">Bitte nicht ausfüllen</label>
-          <input type="text" id="f-website" name="_honey" tabindex="-1" autocomplete="off">
         </p>
 
         <p class="checkbox">

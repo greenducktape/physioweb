@@ -38,13 +38,38 @@
   var year = document.querySelector('[data-current-year]');
   if (year) { year.textContent = String(new Date().getFullYear()); }
 
-  /* --- Formulare: Versand über FormSubmit (formsubmit.co) -----------------
-     Die Formulare schicken direkt an FormSubmit (action-Attribut im HTML),
-     das leitet als E-Mail an Joanna weiter und führt danach auf danke.html. */
+  /* --- Formulare: Versand über Web3Forms (web3forms.com) -----------------
+     Ohne JavaScript schickt das Formular normal ab (action im HTML).
+     Mit JavaScript im Hintergrund, danach weiter auf danke.html. */
   Array.prototype.forEach.call(document.querySelectorAll('form[data-form]'), function (form) {
-    form.addEventListener('submit', function () {
-      var knopf = form.querySelector('button[type="submit"]');
+    var knopf = form.querySelector('button[type="submit"]');
+    var st = form.querySelector('[role="status"]');
+    var knopfText = knopf ? knopf.firstChild.textContent : '';
+
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) { return; }
+      e.preventDefault();
       if (knopf) { knopf.disabled = true; knopf.firstChild.textContent = 'Wird gesendet … '; }
+
+      var abbruch = window.AbortController ? new AbortController() : null;
+      var uhr = setTimeout(function () { if (abbruch) { abbruch.abort(); } }, 15000);
+
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form),
+        signal: abbruch ? abbruch.signal : undefined
+      }).then(function (r) { return r.json(); }).then(function (antwort) {
+        if (!antwort.success) { throw new Error(antwort.message || 'Fehler'); }
+        window.location.href = 'danke.html';
+      }).catch(function () {
+        if (knopf) { knopf.disabled = false; knopf.firstChild.textContent = knopfText; }
+        if (st) {
+          st.hidden = false;
+          st.textContent = 'Das Senden hat gerade nicht geklappt. Bitte versuch es noch einmal, ' +
+            'schreib an joanna@lizardo-trageberatung.com oder ruf an: 0157 30666158.';
+        }
+      }).then(function () { clearTimeout(uhr); });
     });
   });
 })();
