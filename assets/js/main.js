@@ -78,18 +78,36 @@
       knopf.disabled = true;
       melde('Wird gesendet …');
 
+      /* Rückfall: fertige E-Mail im eigenen Mailprogramm öffnen */
+      var mailtoLink = 'mailto:' + EMPFAENGER + '?subject=' + encodeURIComponent(betreff) +
+        '&body=' + encodeURIComponent(Object.keys(BESCHRIFTUNG).filter(function (n) {
+          return form.elements[n];
+        }).map(function (n) { return BESCHRIFTUNG[n] + ': ' + (val(n) || '–'); }).join('\n'));
+
+      var abbruch = window.AbortController ? new AbortController() : null;
+      var uhr = setTimeout(function () { if (abbruch) { abbruch.abort(); } }, 12000);
+
       fetch(ENDPUNKT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(daten)
+        body: JSON.stringify(daten),
+        signal: abbruch ? abbruch.signal : undefined
       }).then(function (r) { return r.json(); }).then(function (antwort) {
         if (String(antwort.success) !== 'true') { throw new Error(antwort.message || 'Fehler'); }
         form.reset();
         melde('Danke! Deine Anfrage ist angekommen. Ich melde mich innerhalb von zwei Werktagen.');
       }).catch(function () {
-        melde('Das Senden hat leider nicht geklappt. Schreib mir bitte direkt an ' + EMPFAENGER +
-          ' oder ruf an: 0157 30666158.');
-      }).then(function () { knopf.disabled = false; });
+        if (st) {
+          st.hidden = false;
+          st.innerHTML = '';
+          st.appendChild(document.createTextNode('Das Senden hat gerade nicht geklappt. '));
+          var a = document.createElement('a');
+          a.href = mailtoLink;
+          a.textContent = 'Anfrage per E-Mail senden';
+          st.appendChild(a);
+          st.appendChild(document.createTextNode(' (deine Angaben sind schon eingetragen) oder ruf an: 0157 30666158.'));
+        }
+      }).then(function () { clearTimeout(uhr); knopf.disabled = false; });
     });
   });
 })();
