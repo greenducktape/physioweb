@@ -20,8 +20,7 @@ die DSGVO-Situation erheblich und macht die Seite sehr schnell.
       Zeigt Vercel andere Werte an, gelten die von Vercel.
 - [ ] **E-Mail-Adresse** `joanna@lizardo-trageberatung.com` beim Domainanbieter anlegen –
       sie steht überall auf der Seite und in `assets/js/main.js`.
-- [ ] **Telefonnummer** eintragen (`grep -rn 'Telefonnummer ergänzen' *.html`) –
-      alle anderen Pflichtangaben sind ausgefüllt.
+- [x] **Pflichtangaben** (Adresse, Telefon, USt., Zahlung, Storno) sind ausgefüllt.
 - [ ] **AGB und Widerrufsbelehrung** prüfen lassen (Vorlagen, keine
       Rechtsberatung).
 - [ ] **Cal.com:** Pflicht-Ankreuzfeld „Ich stimme zu, dass die Beratung vor Ablauf
