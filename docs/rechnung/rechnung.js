@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 
 const ABSENDER = {
   name: 'Joanna Lizardo',
-  zusatz: 'Trageberatung · Physiotherapeutin B.Sc.',
+  zusatz: 'Trageberatung',
   strasse: 'Oelschlägerstr. 13',
   ort: '70619 Stuttgart',
   telefon: '0157 30666158',
