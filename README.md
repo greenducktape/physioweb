@@ -125,6 +125,12 @@ Termin- und Kontaktformular schicken die Angaben über **Web3Forms**
 
 Klappt das Senden nicht, zeigt die Seite E-Mail-Adresse und Telefonnummer an.
 
+**Automatische Eingangsbestätigung:** läuft als Google-Apps-Skript in Joannas
+Gmail, Code in `docs/gmail-autoantwort.gs` (Einrichtung: Funktion
+`einrichten` einmal ausführen). Das Skript erkennt Formular-Mails am Betreff
+„Terminanfrage Trageberatung“ / „Anfrage Trageberatung“ – diese Betreffe in
+den Formularen nicht ändern, ohne das Skript anzupassen.
+
 ### 4.1 Cal.com (pausiert)
 
 Die Cal.com-Einbettung ist entfernt, bis der Auftragsverarbeitungsvertrag und
