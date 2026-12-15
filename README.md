@@ -131,6 +131,11 @@ Gmail, Code in `docs/gmail-autoantwort.gs` (Einrichtung: Funktion
 „Terminanfrage Trageberatung“ / „Anfrage Trageberatung“ – diese Betreffe in
 den Formularen nicht ändern, ohne das Skript anzupassen.
 
+**Rechnungen:** `docs/rechnung/rechnung.js` erzeugt eine PDF-Rechnung aus einer
+JSON-Datei (Vorlage: `docs/rechnung/beispiel-trage-check.json`), Aufruf
+`node docs/rechnung/rechnung.js daten.json Rechnung_2026-001.pdf`. Fertige
+Rechnungen nie ins Repository legen – sie enthalten Kundendaten.
+
 ### 4.1 Cal.com (pausiert)
 
 Die Cal.com-Einbettung ist entfernt, bis der Auftragsverarbeitungsvertrag und

@@ -1,0 +1,25 @@
+{
+  "nummer": "2026-001",
+  "datum": "15.12.2026",
+  "leistungsdatum": "12.12.2026",
+  "faellig": "29.12.2026",
+  "steuernummer": "",
+  "iban": "",
+  "bank": "",
+  "paypal": "",
+  "empfaenger": {
+    "name": "Maria Mustermann",
+    "strasse": "Musterweg 12",
+    "plz_ort": "73760 Ostfildern"
+  },
+  "positionen": [
+    {
+      "titel": "Trage-Check",
+      "details": "Hausbesuch in Ostfildern · ca. 30 Minuten\nPrüfung und Einstellung der vorhandenen Tragehilfe",
+      "menge": 1,
+      "menge_label": "1 pauschal",
+      "einzelpreis": 25.00
+    }
+  ],
+  "rabatt": { "bezeichnung": "Freundes- und Familienrabatt", "prozent": 10 }
+}
