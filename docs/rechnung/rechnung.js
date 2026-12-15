@@ -84,7 +84,7 @@ table.summen .gesamt td{border-top:.6mm solid #111;font-weight:700;font-size:12p
     <tr><td>Rechnungsnummer</td><td>${esc(d.nummer)}</td></tr>
     <tr><td>Rechnungsdatum</td><td>${esc(d.datum)}</td></tr>
     <tr><td>Leistungsdatum</td><td>${esc(d.leistungsdatum)}</td></tr>
-    <tr><td>Steuernummer</td><td>${fehlt(d.steuernummer, 'bitte eintragen')}</td></tr>
+    ${d.steuernummer ? `<tr><td>Steuernummer</td><td>${esc(d.steuernummer)}</td></tr>` : ''}
   </table>
 </div>
 <p class="anrede">${esc(d.anrede || 'Vielen Dank für dein Vertrauen. Für meine Leistung berechne ich:')}</p>
@@ -97,7 +97,7 @@ table.summen .gesamt td{border-top:.6mm solid #111;font-weight:700;font-size:12p
   <tr class="rabatt"><td>${esc(d.rabatt.bezeichnung)} (${d.rabatt.prozent} %)</td><td>− ${eur(rabatt)}</td></tr>` : ''}
   <tr class="gesamt"><td>Rechnungsbetrag</td><td>${eur(summe)}</td></tr>
 </table>
-<div class="hinweis">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</div>
+<div class="hinweis">Steuerbefreiung für Kleinunternehmer gemäß § 19 UStG – es wird keine Umsatzsteuer berechnet.</div>
 <div class="zahlung">
   <div><h3>Zahlung</h3>Bitte überweise den Betrag bis zum <b>${esc(d.faellig)}</b> unter Angabe der Rechnungsnummer <b>${esc(d.nummer)}</b> – per Überweisung oder PayPal.</div>
   <div><h3>Bankverbindung</h3>Kontoinhaberin: ${esc(ABSENDER.name)}<br>IBAN: ${fehlt(d.iban, 'IBAN eintragen')}<br>${d.bank ? 'Bank: ' + esc(d.bank) + '<br>' : ''}PayPal: ${fehlt(d.paypal, 'PayPal-Adresse eintragen')}</div>
