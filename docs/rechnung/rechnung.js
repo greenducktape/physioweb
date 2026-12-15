@@ -99,7 +99,7 @@ table.summen .gesamt td{border-top:.6mm solid #111;font-weight:700;font-size:12p
 </table>
 <div class="hinweis">Steuerbefreiung für Kleinunternehmer gemäß § 19 UStG – es wird keine Umsatzsteuer berechnet.</div>
 <div class="zahlung">
-  <div><h3>Zahlung</h3>Bitte überweise den Betrag bis zum <b>${esc(d.faellig)}</b> unter Angabe der Rechnungsnummer <b>${esc(d.nummer)}</b> – per Überweisung oder PayPal.</div>
+  <div><h3>Zahlung</h3>Bitte überweise den Betrag bis zum <b>${esc(d.faellig)}</b> unter Angabe der Rechnungsnummer <b>${esc(d.nummer)}</b> – ${d.paypal ? 'per Überweisung oder PayPal' : 'per Überweisung'}.</div>
   <div><h3>Bankverbindung</h3>Kontoinhaberin: ${esc(ABSENDER.name)}<br>IBAN: ${fehlt(d.iban, 'IBAN eintragen')}${d.bank ? '<br>Bank: ' + esc(d.bank) : ''}${d.paypal ? '<br>PayPal: ' + esc(d.paypal) : ''}</div>
 </div>
 <p class="gruss">Liebe Grüße<br>Joanna Lizardo</p>
