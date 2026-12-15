@@ -40,10 +40,10 @@ function html(d, fontDir) {
 *{box-sizing:border-box}
 body{margin:0;font-family:IS,Helvetica,Arial,sans-serif;color:#111;font-size:10pt;line-height:1.45}
 .seite{width:210mm;min-height:297mm;padding:18mm 20mm 16mm 25mm;position:relative}
-.band{position:absolute;left:0;top:0;width:6mm;height:100%;background:#a370fc}
+.band{position:absolute;left:0;top:0;width:6mm;height:100%;background:#7e6a9f}
 .kopf{display:flex;justify-content:space-between;align-items:flex-start}
 .marke b{display:block;font-size:17pt;letter-spacing:-.01em}
-.marke span{color:#7b45e0;font-size:9.5pt}
+.marke span{color:#65538a;font-size:9.5pt}
 .kontakt{text-align:right;font-size:8.5pt;color:#444;line-height:1.5}
 .absenderzeile{margin-top:22mm;font-size:7.5pt;color:#666;border-bottom:.3mm solid #bbb;display:inline-block;padding-bottom:1mm}
 .empf{margin-top:3mm;font-size:10.5pt;line-height:1.5;min-height:28mm}
@@ -55,7 +55,7 @@ table.daten td:first-child{color:#666;padding-left:0}
 table.daten td:last-child{text-align:right;font-weight:600}
 .anrede{margin-top:9mm}
 table.pos{width:100%;border-collapse:collapse;margin-top:6mm}
-table.pos th{background:#a370fc;color:#fff;text-align:left;font-weight:600;font-size:8.5pt;padding:2.4mm 3mm;text-transform:uppercase;letter-spacing:.04em}
+table.pos th{background:#7e6a9f;color:#fff;text-align:left;font-weight:600;font-size:8.5pt;padding:2.4mm 3mm;text-transform:uppercase;letter-spacing:.04em}
 table.pos td{padding:3mm;border-bottom:.3mm solid #ddd;vertical-align:top}
 table.pos .r{text-align:right;white-space:nowrap}
 .besch b{display:block}
@@ -63,11 +63,11 @@ table.pos .r{text-align:right;white-space:nowrap}
 table.summen{margin-left:auto;margin-top:3mm;border-collapse:collapse;min-width:80mm}
 table.summen td{padding:1.6mm 3mm}
 table.summen td:last-child{text-align:right;white-space:nowrap}
-table.summen .rabatt td{color:#7b45e0}
+table.summen .rabatt td{color:#65538a}
 table.summen .gesamt td{border-top:.6mm solid #111;font-weight:700;font-size:12pt;padding-top:2.4mm}
-.hinweis{margin-top:7mm;padding:3.5mm 4mm;background:#ede2ff;font-size:9pt}
+.hinweis{margin-top:7mm;padding:3.5mm 4mm;background:#eeeaf3;font-size:9pt}
 .zahlung{margin-top:6mm;display:grid;grid-template-columns:1fr 1fr;gap:6mm;font-size:9pt}
-.zahlung h3{font-size:8.5pt;text-transform:uppercase;letter-spacing:.06em;color:#7b45e0;margin:0 0 1.5mm}
+.zahlung h3{font-size:8.5pt;text-transform:uppercase;letter-spacing:.06em;color:#65538a;margin:0 0 1.5mm}
 .gruss{margin-top:8mm}
 .fuss{position:absolute;left:25mm;right:20mm;bottom:12mm;border-top:.3mm solid #ccc;padding-top:2.5mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#666}
 .fehlt{background:#fff3a8;outline:.3mm dashed #b59b00;padding:0 1mm}
